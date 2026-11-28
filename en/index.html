@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=15">
+  <link rel="stylesheet" href="../css/style.css?v=16">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -273,10 +273,10 @@
             <p class="ligne"><span>45&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">€120</span></p>
             <div class="fiche" id="fiche-quatre_mains">
               <h4>Its story</h4>
-              <p>Two companions, mirrored movements: with four hands, the body no longer knows which hand to follow and finally lets go. Sandy and Sandra synchronise their movements so that they become one.</p>
+              <p>Two companions, mirrored movements: with four hands, the body no longer knows which hand to follow and finally surrenders. Sandy and Sandra synchronise their movements so that they become one.</p>
               <h4>Its benefits</h4>
               <ul class="fiche-bienfaits">
-                <li>Letting go, faster</li>
+                <li>Relaxation that comes faster</li>
                 <li>A fully enveloping sensation</li>
                 <li>A rare experience, to try at least once</li>
               </ul>
@@ -313,7 +313,7 @@
               <p class="fiche-note">Cupping can leave round marks for a few days.</p>
             </div>
           </li>
-          <li class="soin">
+          <li class="soin" data-appel="sandy">
             <h3><button class="soin-bouton" type="button" data-fiche="skin_soul" aria-haspopup="dialog"><span class="soin-nom">“Skin &amp; Soul” therapeutic massage</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
             <p class="detail">by Sandy</p>
             <p class="ligne"><span>90&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">€110</span></p>
@@ -328,12 +328,12 @@
               </ul>
             </div>
           </li>
-          <li class="soin">
+          <li class="soin" data-appel="sandy">
             <h3><button class="soin-bouton" type="button" data-fiche="transgenerationnel" aria-haspopup="dialog"><span class="soin-nom">Transgenerational release session</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
             <p class="ligne ligne-seule"><span class="prix">€50</span></p>
             <div class="fiche" id="fiche-transgenerationnel">
               <h4>Its story</h4>
-              <p>We inherit the history and the wounds of our ancestors. This session is the fruit of Sandy’s experience and her own research, after the things left unsaid about her father. This session helps release and heal the maternal and paternal lines, for women and men alike.</p>
+              <p>We inherit the history and the wounds of our ancestors. This session is the fruit of Sandy’s experience and her own research, after the things left unsaid about her father and her maternal grandmother. This session helps release and heal the maternal and paternal lines, for women and men alike.</p>
               <p>This session complements the Skin&nbsp;&amp;&nbsp;Soul massage (allow 2&nbsp;hours 30&nbsp;minutes).</p>
               <h4>Its benefits</h4>
               <ul class="fiche-bienfaits">
@@ -341,7 +341,23 @@
                 <li>Let go of what does not belong to you</li>
                 <li>A caring time to listen and to talk</li>
               </ul>
-              <p class="fiche-note">This session does not replace medical or psychological care.</p>
+              <p class="fiche-note">This session does not replace medical care.</p>
+            </div>
+          </li>
+          <li class="soin" data-appel="sandra">
+            <h3><button class="soin-bouton" type="button" data-fiche="enfant" aria-haspopup="dialog"><span class="soin-nom">Sandra’s signature massage</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
+            <p class="detail">for children</p>
+            <p class="ligne"><span>40&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">€50</span></p>
+            <div class="fiche" id="fiche-enfant">
+              <h4>Its spirit</h4>
+              <p>A gentle, enveloping and reassuring massage, designed especially for children: simply taking the time to settle, to breathe and to be carried by the softness of the movements.</p>
+              <p>Because caring for yourself and your emotions is something you learn from a very young age. It is not about asking the child to open up, but about helping them feel safe enough to simply be.</p>
+              <h4>Its benefits</h4>
+              <ul class="fiche-bienfaits">
+                <li>A moment of gentleness, just for them</li>
+                <li>Settle, breathe and be carried along</li>
+                <li>Feel safe enough to simply be</li>
+              </ul>
             </div>
           </li>
         </ul>
@@ -361,8 +377,8 @@
           <div class="fiche-prix"></div>
           <div class="fiche-contenu"></div>
           <div class="fiche-actions">
-            <a class="bouton bouton-plein" href="tel:+33677797272">Call Sandy</a>
-            <a class="bouton" href="tel:+33646586847">Call Sandra</a>
+            <a class="bouton bouton-plein appel-sandy" href="tel:+33677797272">Call Sandy</a>
+            <a class="bouton appel-sandra" href="tel:+33646586847">Call Sandra</a>
           </div>
         </div>
         <button class="fiche-fermer" type="button" aria-label="Close">×</button>
@@ -414,6 +430,7 @@
                 <option value="ventouses">Cupping — 45 min</option>
                 <option value="skin_soul">“Skin &amp; Soul” therapeutic massage — 90 min</option>
                 <option value="transgenerationnel">Transgenerational release session</option>
+                <option value="enfant">Sandra’s signature massage for children — 40 min</option>
               </select>
             </div>
             <div class="bon-choix-style">
@@ -480,6 +497,16 @@
               <figure class="citation">
                 <blockquote><p>“You are the most important person in your life.”</p></blockquote>
               </figure>
+              <div class="recit">
+                <p>For 22&nbsp;years, Sandra supported children and their parents as a parenting support worker. Years full of encounters, listening and sharing, which taught her to observe, to understand emotions and to welcome everyone with kindness and intuition.</p>
+                <p>Over the years, she realised how important it was to care for the parents too. In a daily life where everything moves fast and we always have to keep going, we often forget to take time, to breathe and to think of ourselves.</p>
+                <p>Her own journey also taught her the importance of listening to the body. Physical pain, hardships and trials led her to understand how much room they can take up in our lives. She learned to turn these experiences into strength.</p>
+                <p>Today, she wants to put this strength, this sensitivity and all the beautiful energy life has given her at the service of others. Through her massages, she wishes to offer much more than a treatment: a moment of listening through touch, of gentleness and comfort. Helping everyone reconnect with their body, release their tension and find a little lightness again.</p>
+                <p>She wishes to thank Sandy, who trained her and gave her the impetus to take this new path: a meeting and a trust that made her want to embark on this heart-to-heart adventure.</p>
+                <p class="philosophie">Because caring for others also begins with learning to care for yourself.</p>
+                <p>This is the philosophy she wants to share at Maison Sérénita.</p>
+              </div>
+              <p class="signatures">Her signature massage: the children’s massage.</p>
               <a class="bouton" href="tel:+33646586847">Call Sandra</a>
             </div>
           </article>
@@ -555,7 +582,7 @@
           </details>
           <details>
             <summary>Are the massages suitable for children?</summary>
-            <p>Yes. Sérénita massages young and old alike, from babies to adults, including people with disabilities.</p>
+            <p>Yes. Sérénita massages young and old alike, from babies to adults, including people with disabilities. Sandra also offers a massage designed for children (40&nbsp;min, €50).</p>
           </details>
           <details>
             <summary>Can I give a massage as a gift?</summary>
@@ -603,7 +630,7 @@
     <a href="tel:+33677797272">Call Sandy</a>
     <a href="tel:+33646586847">Call Sandra</a>
   </nav>
-  <script src="../js/soins.js?v=2" defer></script>
-  <script src="../js/bon.js?v=3" defer></script>
+  <script src="../js/soins.js?v=3" defer></script>
+  <script src="../js/bon.js?v=4" defer></script>
 </body>
 </html>

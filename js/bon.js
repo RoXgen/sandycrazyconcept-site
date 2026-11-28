@@ -43,7 +43,8 @@
     duo: ["Massage en duo d’une heure", null],
     ventouses: ["Soin de 45 minutes", "Ventouses"],
     skin_soul: ["Massage de 90 minutes", "Skin & Soul"],
-    transgenerationnel: ["Soin de dépouillement", "Transgénérationnel"]
+    transgenerationnel: ["Soin de dépouillement", "Transgénérationnel"],
+    enfant: ["Massage enfant de 40 minutes", "Signature Sandra"]
   };
   var STYLES = { monde: "Massage du monde", huiles: "Huiles essentielles chaudes bio" };
 

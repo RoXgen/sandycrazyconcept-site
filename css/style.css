@@ -415,6 +415,8 @@ a:hover { color: var(--or-vif); }
 .fiche-bienfaits li::before { content: "✦"; position: absolute; left: 0; top: 0.3rem; color: var(--or-vif); font-size: 0.85rem; }
 .fiche-note { margin-top: 1rem !important; padding: 0.6rem 0.85rem; border-left: 2px solid var(--or-patine); background: rgba(225, 186, 125, 0.08); font-size: 0.95rem; color: var(--sable-doux); }
 .fiche-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.5rem; }
+/* Soins signature : un seul bouton d'appel (Sandy pour Skin & Soul et le dépouillement, Sandra pour l'enfant) */
+.fiche-actions .bouton[hidden] { display: none; }
 .fiche-fermer {
   position: absolute;
   top: 0.6rem;
@@ -498,6 +500,10 @@ a:hover { color: var(--or-vif); }
 }
 .accompagnante .citation { margin: 0 0 1.25rem; }
 .accompagnante .citation p { font-size: 1.2rem; }
+/* Sandra : son récit, à la 3e personne */
+.recit { margin: 0 0 1.25rem; }
+.recit p { margin: 0 0 0.9rem; }
+.recit .philosophie { font-family: "Marcellus", Georgia, serif; font-size: 1.1rem; color: var(--or-patine); margin-top: 1.2rem; }
 .parcours { margin: 0 0 1.25rem; padding: 0; list-style: none; }
 .parcours li { position: relative; margin-left: 0.35rem; padding: 0 0 1.1rem 1.4rem; border-left: 1px solid var(--filet); }
 .parcours li:last-child { padding-bottom: 0.25rem; border-left-color: transparent; }

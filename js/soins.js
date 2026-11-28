@@ -1,6 +1,8 @@
 /* Sérénita Gruissan — fiches des soins.
    Un clic sur un soin ouvre sa fiche : sa constellation dorée s'anime,
-   puis son histoire et ses bienfaits apparaissent. Aucun cookie, aucun appel externe. */
+   puis son histoire et ses bienfaits apparaissent. Les soins signature n'affichent que le bouton
+   de leur accompagnante (attribut data-appel="sandy" ou "sandra" sur le soin).
+   Aucun cookie, aucun appel externe. */
 (function () {
   "use strict";
 
@@ -17,6 +19,8 @@
   var prix = dialogue.querySelector(".fiche-prix");
   var contenu = dialogue.querySelector(".fiche-contenu");
   var fermer = dialogue.querySelector(".fiche-fermer");
+  var appelSandy = dialogue.querySelector(".appel-sandy");
+  var appelSandra = dialogue.querySelector(".appel-sandra");
   var dernierBouton = null;
   var SVG = "http://www.w3.org/2000/svg";
 
@@ -46,7 +50,9 @@
     skin_soul: { p: [[100, 60], [108, 55], [111, 67], [97, 74], [86, 61], [93, 43], [117, 40], [131, 61], [117, 88], [84, 91], [65, 64], [75, 30], [108, 16]],
                  l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12]] },
     transgenerationnel: { p: [[100, 106], [100, 76], [100, 48], [78, 30], [122, 30], [66, 52], [134, 52], [100, 14], [78, 116], [122, 116]],
-                          l: [[0, 1], [1, 2], [2, 7], [2, 3], [2, 4], [1, 5], [1, 6], [0, 8], [0, 9]] }
+                          l: [[0, 1], [1, 2], [2, 7], [2, 3], [2, 4], [1, 5], [1, 6], [0, 8], [0, 9]] },
+    enfant: { p: [[100, 44], [88, 30], [70, 32], [60, 50], [72, 72], [100, 100], [128, 72], [140, 50], [130, 32], [112, 30], [100, 66]],
+              l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 0]] }
   };
 
   function element(nom, attributs) {
@@ -73,6 +79,15 @@
     });
   }
 
+  // Qui appeler : "sandy", "sandra" ou les deux (par défaut).
+  function appels(qui) {
+    if (appelSandy) { appelSandy.hidden = qui === "sandra"; }
+    if (appelSandra) {
+      appelSandra.hidden = qui === "sandy";
+      appelSandra.classList.toggle("bouton-plein", qui === "sandra");
+    }
+  }
+
   function ouvrir(bouton) {
     var soin = bouton.closest(".soin");
     var fiche = soin.querySelector(".fiche");
@@ -85,6 +100,7 @@
     soin.querySelectorAll(".ligne").forEach(function (ligne) { prix.appendChild(ligne.cloneNode(true)); });
     contenu.innerHTML = fiche ? fiche.innerHTML : "";
     dessiner(bouton.getAttribute("data-fiche"));
+    appels(soin.getAttribute("data-appel"));
 
     dernierBouton = bouton;
     dialogue.classList.remove("anime");

@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -273,10 +273,10 @@
             <p class="ligne"><span>45&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">120&nbsp;€</span></p>
             <div class="fiche" id="fiche-quatre_mains">
               <h4>Son histoire</h4>
-              <p>Deux accompagnantes, des gestes en miroir&nbsp;: avec quatre mains, le corps ne sait plus quelle main suivre et finit par lâcher prise. Sandy et Sandra accordent leurs mouvements pour n’en faire qu’un.</p>
+              <p>Deux accompagnantes, des gestes en miroir&nbsp;: avec quatre mains, le corps ne sait plus quelle main suivre et finit par s’abandonner. Sandy et Sandra accordent leurs mouvements pour n’en faire qu’un.</p>
               <h4>Ses bienfaits</h4>
               <ul class="fiche-bienfaits">
-                <li>Un lâcher-prise plus rapide</li>
+                <li>Une détente qui vient plus vite</li>
                 <li>Une sensation d’enveloppement totale</li>
                 <li>Une expérience rare, à vivre au moins une fois</li>
               </ul>
@@ -313,7 +313,7 @@
               <p class="fiche-note">Les ventouses peuvent laisser des marques rondes pendant quelques jours.</p>
             </div>
           </li>
-          <li class="soin">
+          <li class="soin" data-appel="sandy">
             <h3><button class="soin-bouton" type="button" data-fiche="skin_soul" aria-haspopup="dialog"><span class="soin-nom">Massage thérapeutique «&#8239;Skin &amp; Soul&#8239;»</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
             <p class="detail">by Sandy</p>
             <p class="ligne"><span>90&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">110&nbsp;€</span></p>
@@ -328,12 +328,12 @@
               </ul>
             </div>
           </li>
-          <li class="soin">
+          <li class="soin" data-appel="sandy">
             <h3><button class="soin-bouton" type="button" data-fiche="transgenerationnel" aria-haspopup="dialog"><span class="soin-nom">Soin de dépouillement transgénérationnel</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
             <p class="ligne ligne-seule"><span class="prix">50&nbsp;€</span></p>
             <div class="fiche" id="fiche-transgenerationnel">
               <h4>Son histoire</h4>
-              <p>Nous héritons de l’histoire et des blessures de nos ancêtres. Ce soin est le fruit de l’expérience et des propres recherches de Sandy, après les non-dits autour de son père. Ce soin aide à libérer et guérir les lignées maternelle et paternelle, chez la femme comme chez l’homme.</p>
+              <p>Nous héritons de l’histoire et des blessures de nos ancêtres. Ce soin est le fruit de l’expérience et des propres recherches de Sandy, après les non-dits autour de son père et de sa grand-mère maternelle. Ce soin aide à libérer et guérir les lignées maternelle et paternelle, chez la femme comme chez l’homme.</p>
               <p>Ce soin est le complément du massage Skin&nbsp;&amp;&nbsp;Soul (prévoir 2&nbsp;h&nbsp;30).</p>
               <h4>Ses bienfaits</h4>
               <ul class="fiche-bienfaits">
@@ -341,7 +341,23 @@
                 <li>Se libérer de ce qui ne nous appartient pas</li>
                 <li>Un temps d’écoute bienveillant</li>
               </ul>
-              <p class="fiche-note">Ce soin ne remplace pas un suivi médical ou psychologique.</p>
+              <p class="fiche-note">Ce soin ne remplace pas un suivi médical.</p>
+            </div>
+          </li>
+          <li class="soin" data-appel="sandra">
+            <h3><button class="soin-bouton" type="button" data-fiche="enfant" aria-haspopup="dialog"><span class="soin-nom">Massage signature Sandra</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
+            <p class="detail">pour enfant</p>
+            <p class="ligne"><span>40&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">50&nbsp;€</span></p>
+            <div class="fiche" id="fiche-enfant">
+              <h4>Son esprit</h4>
+              <p>Un massage doux, enveloppant et rassurant, spécialement pensé pour les enfants&nbsp;: juste prendre le temps de se poser, de souffler et de se laisser porter par la douceur des gestes.</p>
+              <p>Parce que prendre soin de soi et de ses émotions, ça s’apprend dès le plus jeune âge. Ce n’est pas demander à l’enfant de se confier, c’est lui permettre de se sentir suffisamment en confiance pour simplement être.</p>
+              <h4>Ses bienfaits</h4>
+              <ul class="fiche-bienfaits">
+                <li>Un instant de douceur, rien que pour lui</li>
+                <li>Se poser, souffler et se laisser porter</li>
+                <li>Se sentir en confiance pour simplement être</li>
+              </ul>
             </div>
           </li>
         </ul>
@@ -361,8 +377,8 @@
           <div class="fiche-prix"></div>
           <div class="fiche-contenu"></div>
           <div class="fiche-actions">
-            <a class="bouton bouton-plein" href="tel:+33677797272">Appeler Sandy</a>
-            <a class="bouton" href="tel:+33646586847">Appeler Sandra</a>
+            <a class="bouton bouton-plein appel-sandy" href="tel:+33677797272">Appeler Sandy</a>
+            <a class="bouton appel-sandra" href="tel:+33646586847">Appeler Sandra</a>
           </div>
         </div>
         <button class="fiche-fermer" type="button" aria-label="Fermer la fiche">×</button>
@@ -414,6 +430,7 @@
                 <option value="ventouses">Ventouses — 45 min</option>
                 <option value="skin_soul">Massage thérapeutique «&#8239;Skin &amp; Soul&#8239;» — 90 min</option>
                 <option value="transgenerationnel">Soin de dépouillement transgénérationnel</option>
+                <option value="enfant">Massage signature Sandra pour enfant — 40 min</option>
               </select>
             </div>
             <div class="bon-choix-style">
@@ -480,6 +497,16 @@
               <figure class="citation">
                 <blockquote><p>«&#8239;Tu es la personne la plus importante de ta vie.&#8239;»</p></blockquote>
               </figure>
+              <div class="recit">
+                <p>Pendant 22&nbsp;ans, Sandra a accompagné les enfants et leurs parents en tant qu’accompagnatrice parentale. Des années riches de rencontres, d’écoute et de partage, qui lui ont appris à observer, à comprendre les émotions et à accueillir chacun avec bienveillance et intuition.</p>
+                <p>Au fil de son expérience, elle a compris combien il était important de prendre soin des parents aussi. Dans un quotidien où tout va vite, où l’on doit sans cesse avancer, on oublie souvent de s’accorder du temps, de souffler et de penser à soi.</p>
+                <p>Son propre parcours lui a également appris l’importance de cette écoute du corps. Ses douleurs physiques, les difficultés et les épreuves l’ont amenée à comprendre combien elles pouvaient prendre de place dans nos vies. Elle a appris à transformer ces expériences en force.</p>
+                <p>Aujourd’hui, elle a envie de mettre cette force, cette sensibilité et toute la belle énergie que la vie lui a transmise au service des autres. À travers ses massages, elle souhaite offrir bien plus qu’un soin&nbsp;: un moment d’écoute par le toucher, de douceur et de réconfort. Accompagner chacun à se reconnecter à son corps, à relâcher ses tensions et à retrouver un peu de légèreté.</p>
+                <p>Elle tient à remercier Sandy, qui l’a formée et lui a donné l’élan pour entreprendre cette nouvelle voie&nbsp;: une rencontre et une confiance qui lui ont donné envie de se lancer dans cette aventure de cœur à cœur.</p>
+                <p class="philosophie">Parce que prendre soin des autres commence aussi par apprendre à prendre soin de soi.</p>
+                <p>C’est cette philosophie qu’elle a envie de partager au sein de Maison Sérénita.</p>
+              </div>
+              <p class="signatures">Son massage signature&nbsp;: le massage pour enfant.</p>
               <a class="bouton" href="tel:+33646586847">Appeler Sandra</a>
             </div>
           </article>
@@ -555,7 +582,7 @@
           </details>
           <details>
             <summary>Les massages conviennent-ils aux enfants&nbsp;?</summary>
-            <p>Oui. Sérénita masse les petits comme les grands, des nourrissons aux adultes, y compris les personnes en situation de handicap.</p>
+            <p>Oui. Sérénita masse les petits comme les grands, des nourrissons aux adultes, y compris les personnes en situation de handicap. Sandra propose aussi un massage pensé pour les enfants (40&nbsp;min, 50&nbsp;€).</p>
           </details>
           <details>
             <summary>Peut-on offrir un massage&nbsp;?</summary>
@@ -603,7 +630,7 @@
     <a href="tel:+33677797272">Appeler Sandy</a>
     <a href="tel:+33646586847">Appeler Sandra</a>
   </nav>
-  <script src="js/soins.js?v=2" defer></script>
-  <script src="js/bon.js?v=3" defer></script>
+  <script src="js/soins.js?v=3" defer></script>
+  <script src="js/bon.js?v=4" defer></script>
 </body>
 </html>
