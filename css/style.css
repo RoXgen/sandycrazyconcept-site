@@ -236,6 +236,9 @@ a:hover { color: var(--or-vif); }
 
 .paire { display: grid; gap: 2.5rem; align-items: center; }
 .paire .photo img { width: 100%; border-radius: 6px; }
+/* Des soins pour tous : l'enfant et la personne âgée côte à côte */
+.photos-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.photos-duo img { display: block; height: auto; aspect-ratio: 1; object-fit: cover; }
 
 /* Pour qui */
 .publics {
@@ -410,6 +413,9 @@ a:hover { color: var(--or-vif); }
 .fiche-liste { margin: 0.45rem 0 0; padding: 0 0 0 1.25rem; }
 .fiche-liste li { padding: 0.12rem 0; }
 .fiche-liste li::marker { color: var(--or-vif); }
+/* Photo d'un soin, en tête de sa fiche */
+.fiche-photo { margin: 0 0 1rem; }
+.fiche-photo img { display: block; width: 100%; height: auto; max-height: 22rem; object-fit: cover; border-radius: 6px; }
 .fiche-bienfaits { margin: 0; padding: 0; list-style: none; }
 .fiche-bienfaits li { position: relative; padding: 0.3rem 0 0.3rem 1.5rem; }
 .fiche-bienfaits li::before { content: "✦"; position: absolute; left: 0; top: 0.3rem; color: var(--or-vif); font-size: 0.85rem; }
@@ -490,6 +496,9 @@ a:hover { color: var(--or-vif); }
 .accompagnante.sans-photo { grid-template-columns: minmax(0, 1fr); }
 .accompagnante .scene { display: block; margin: 0.6rem 0 1.5rem; }
 .accompagnante .scene img { display: block; height: auto; }
+/* Sandy et Sandra dans le cœur : remerciements de Sandra */
+.accompagnante .scene-coeur { max-width: 20rem; margin: 0.4rem auto 1.4rem; }
+.accompagnante .scene-coeur img { border-radius: 6px; }
 .signatures { margin: 0 0 1.25rem; font-family: "Marcellus", Georgia, serif; color: var(--or-patine); line-height: 1.6; }
 .accompagnante h3 {
   margin: 0 0 0.4rem;
@@ -573,16 +582,18 @@ a:hover { color: var(--or-vif); }
   position: absolute;
   left: 22%;
   right: 21.4%;
-  top: 85.6%;
+  top: 85.3%;
   margin: 0;
   font-family: "Sacramento", "Great Vibes", cursive;
-  font-size: calc(3.5cqw * var(--ajuste, 1));
-  line-height: 1.08;
+  font-size: calc(2.9cqw * var(--ajuste, 1));
+  line-height: 1;
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
   color: #5a3a1e;
 }
+/* Numéros pour prendre rendez-vous, en bas du bon (demande de Sandy, 29/11) */
+.bon-tel { top: 94.4%; font-family: "Marcellus", Georgia, serif; font-size: 0.6rem; font-size: 1.75cqw; letter-spacing: 0.02em; color: #5a3a1e; }
 .bon-choix textarea {
   width: 100%;
   min-height: 4.5rem;
@@ -680,6 +691,19 @@ a:hover { color: var(--or-vif); }
 .hotel-logo img { width: 8.5rem; border-radius: 10px; }
 
 /* Contact */
+/* Sérénita Sport : section claire, comme l'accueil */
+.sport { background: var(--ivoire); color: var(--brun); }
+.sport h2 { color: var(--brun-chaud); }
+.sport .chapo { color: var(--brun); }
+.sport :focus-visible { outline-color: var(--or-fonce); }
+.sport-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 2rem 0; }
+.sport-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+.sport-offres { display: grid; gap: 1.25rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.sport-offres h3 { margin: 0 0 0.25rem; font-size: 1.3rem; color: var(--brun-chaud); }
+.sport-offres p { margin: 0; }
+.sport-coach { margin: 0 0 1.5rem; font-style: italic; color: var(--brun-doux); }
+@media (min-width: 760px) { .sport-offres { grid-template-columns: repeat(3, 1fr); } }
+
 .contact { text-align: center; }
 .contact .chapo { margin: 0 auto 2rem; }
 .contact .adresse { margin-top: 2rem; }

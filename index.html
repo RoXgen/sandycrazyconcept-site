@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -59,6 +59,7 @@
           <li><a href="#tarifs">Soins et tarifs</a></li>
           <li><a href="#offrir">Bons cadeaux</a></li>
           <li><a href="#equipe">Sandy &amp; Sandra</a></li>
+          <li><a href="#sport">Sport</a></li>
           <li><a href="#lieu">Le lieu</a></li>
           <li><a href="#questions">Questions</a></li>
         </ul>
@@ -87,13 +88,13 @@
             <img src="img/logo-serenita-ivoire.png" width="720" height="455" fetchpriority="high" alt="Sérénita Gruissan">
           </picture>
         </div>
-        <a class="portrait" href="#sandra" aria-label="Sandra : la découvrir">
+        <a class="portrait" href="#sandra" aria-label="Sandra : découvrir son histoire">
           <picture>
             <source type="image/webp" srcset="img/portrait-sandra-ivoire.webp">
             <img src="img/portrait-sandra-ivoire.png" width="248" height="356" fetchpriority="high" alt="">
           </picture>
           <span class="prenom-script">Sandra</span>
-          <span class="decouvrir">Découvrir</span>
+          <span class="decouvrir">Son histoire</span>
         </a>
       </div>
       <div class="accueil-contenu">
@@ -129,11 +130,16 @@
 
     <section class="section section-alt" id="pour-tous" aria-labelledby="titre-pour-tous">
       <div class="conteneur paire inversee">
-        <div class="photo">
+        <div class="photo photos-duo">
           <picture>
-            <source type="image/webp" srcset="img/massage-enfant-600.webp 600w, img/massage-enfant-1179.webp 1179w" sizes="(min-width: 860px) 28rem, 100vw">
-            <img src="img/massage-enfant-600.jpg" srcset="img/massage-enfant-600.jpg 600w, img/massage-enfant-1179.jpg 1179w" sizes="(min-width: 860px) 28rem, 100vw"
+            <source type="image/webp" srcset="img/massage-enfant-600.webp 600w, img/massage-enfant-1179.webp 1179w" sizes="(min-width: 860px) 14rem, 50vw">
+            <img src="img/massage-enfant-600.jpg" srcset="img/massage-enfant-600.jpg 600w, img/massage-enfant-1179.jpg 1179w" sizes="(min-width: 860px) 14rem, 50vw"
                  width="600" height="418" loading="lazy" alt="Une accompagnante Sérénita masse le dos d’un enfant allongé">
+          </picture>
+          <picture>
+            <source type="image/webp" srcset="img/soins-pour-tous-mains-600.webp 600w, img/soins-pour-tous-mains-1200.webp 1200w" sizes="(min-width: 860px) 14rem, 50vw">
+            <img src="img/soins-pour-tous-mains-600.jpg" srcset="img/soins-pour-tous-mains-600.jpg 600w, img/soins-pour-tous-mains-1200.jpg 1200w" sizes="(min-width: 860px) 14rem, 50vw"
+                 width="600" height="454" loading="lazy" alt="Une main tient doucement celle d’une personne âgée">
           </picture>
         </div>
         <div>
@@ -206,6 +212,13 @@
             <h3><button class="soin-bouton" type="button" data-fiche="reflexologie" aria-haspopup="dialog"><span class="soin-nom">Réflexologie plantaire et palmaire Sérénita</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
             <p class="ligne"><span>20&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">30&nbsp;€</span></p>
             <div class="fiche" id="fiche-reflexologie">
+              <figure class="fiche-photo">
+                <picture>
+                  <source type="image/webp" srcset="img/reflexologie-640.webp 640w, img/reflexologie-1004.webp 1004w" sizes="(min-width: 640px) 32rem, 92vw">
+                  <img src="img/reflexologie-640.jpg" srcset="img/reflexologie-640.jpg 640w, img/reflexologie-1004.jpg 1004w" sizes="(min-width: 640px) 32rem, 92vw"
+                       width="640" height="676" loading="lazy" alt="Deux mains pressent la plante d’un pied pendant une séance de réflexologie">
+                </picture>
+              </figure>
               <h4>Son principe</h4>
               <p>Chaque pied compte environ 7&nbsp;000 terminaisons nerveuses. Le toucher, la pression, le mouvement et la stimulation plantaire peuvent notamment influencer&nbsp;:</p>
               <ul class="fiche-liste">
@@ -227,6 +240,13 @@
             <h3><button class="soin-bouton" type="button" data-fiche="dos" aria-haspopup="dialog"><span class="soin-nom">Massage du dos et cervicales</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
             <p class="ligne"><span>40&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">50&nbsp;€</span></p>
             <div class="fiche" id="fiche-dos">
+              <figure class="fiche-photo">
+                <picture>
+                  <source type="image/webp" srcset="img/dos-cervicales-640.webp 640w, img/dos-cervicales-813.webp 813w" sizes="(min-width: 640px) 32rem, 92vw">
+                  <img src="img/dos-cervicales-640.jpg" srcset="img/dos-cervicales-640.jpg 640w, img/dos-cervicales-813.jpg 813w" sizes="(min-width: 640px) 32rem, 92vw"
+                       width="640" height="800" loading="lazy" alt="Massage de la nuque et des épaules d’un client allongé">
+                </picture>
+              </figure>
               <h4>Son histoire</h4>
               <p>Le dos porte le poids de nos journées&nbsp;: écrans, charges, stress. Ce soin se concentre là où les tensions s’installent le plus, des lombaires jusqu’à la nuque.</p>
               <h4>Ses bienfaits</h4>
@@ -252,6 +272,22 @@
               <p class="fiche-note">Pendant la grossesse, parlez-en à votre sage-femme ou à votre médecin avant le rendez-vous.</p>
             </div>
           </li>
+          <li class="soin" data-appel="sandra">
+            <h3><button class="soin-bouton" type="button" data-fiche="enfant" aria-haspopup="dialog"><span class="soin-nom">Massage signature Sandra</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
+            <p class="detail">pour enfant</p>
+            <p class="ligne"><span>40&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">50&nbsp;€</span></p>
+            <div class="fiche" id="fiche-enfant">
+              <h4>Son esprit</h4>
+              <p>Un massage doux, enveloppant et rassurant, spécialement pensé pour les enfants&nbsp;: juste prendre le temps de se poser, de souffler et de se laisser porter par la douceur des gestes.</p>
+              <p>Parce que prendre soin de soi et de ses émotions, ça s’apprend dès le plus jeune âge. Ce n’est pas demander à l’enfant de se confier, c’est lui permettre de se sentir suffisamment en confiance pour simplement être.</p>
+              <h4>Ses bienfaits</h4>
+              <ul class="fiche-bienfaits">
+                <li>Un instant de douceur, rien que pour lui</li>
+                <li>Se poser, souffler et se laisser porter</li>
+                <li>Se sentir en confiance pour simplement être</li>
+              </ul>
+            </div>
+          </li>
           <li class="soin">
             <h3><button class="soin-bouton" type="button" data-fiche="monde" aria-haspopup="dialog"><span class="soin-nom">Massages du monde</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
             <p class="detail">Soin intuitif et énergétique</p>
@@ -272,6 +308,13 @@
             <p class="detail">avec Sandy et Sandra</p>
             <p class="ligne"><span>45&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">120&nbsp;€</span></p>
             <div class="fiche" id="fiche-quatre_mains">
+              <figure class="fiche-photo">
+                <picture>
+                  <source type="image/webp" srcset="img/quatre-mains-640.webp 640w, img/quatre-mains-1088.webp 1088w" sizes="(min-width: 640px) 32rem, 92vw">
+                  <img src="img/quatre-mains-640.jpg" srcset="img/quatre-mains-640.jpg 640w, img/quatre-mains-1088.jpg 1088w" sizes="(min-width: 640px) 32rem, 92vw"
+                       width="640" height="628" loading="lazy" alt="Sandy et Sandra massent ensemble une cliente, à quatre mains">
+                </picture>
+              </figure>
               <h4>Son histoire</h4>
               <p>Deux accompagnantes, des gestes en miroir&nbsp;: avec quatre mains, le corps ne sait plus quelle main suivre et finit par s’abandonner. Sandy et Sandra accordent leurs mouvements pour n’en faire qu’un.</p>
               <h4>Ses bienfaits</h4>
@@ -302,6 +345,13 @@
             <p class="detail">médecine chinoise</p>
             <p class="ligne"><span>45&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">60&nbsp;€</span></p>
             <div class="fiche" id="fiche-ventouses">
+              <figure class="fiche-photo">
+                <picture>
+                  <source type="image/webp" srcset="img/ventouses-640.webp 640w, img/ventouses-1152.webp 1152w" sizes="(min-width: 640px) 32rem, 92vw">
+                  <img src="img/ventouses-640.jpg" srcset="img/ventouses-640.jpg 640w, img/ventouses-1152.jpg 1152w" sizes="(min-width: 640px) 32rem, 92vw"
+                       width="640" height="800" loading="lazy" alt="Ventouses en verre posées sur le haut du dos et la nuque d’un client">
+                </picture>
+              </figure>
               <h4>Son histoire</h4>
               <p>Les ventouses comptent parmi les plus anciennes pratiques connues&nbsp;: on en trouve la trace dans l’Égypte ancienne et dans la Chine antique, où l’on utilisait des cornes d’animaux, puis des bambous. Posées sur la peau, elles créent une légère aspiration.</p>
               <h4>Ses bienfaits</h4>
@@ -314,50 +364,31 @@
             </div>
           </li>
           <li class="soin" data-appel="sandy">
-            <h3><button class="soin-bouton" type="button" data-fiche="skin_soul" aria-haspopup="dialog"><span class="soin-nom">Massage thérapeutique «&#8239;Skin &amp; Soul&#8239;»</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
-            <p class="detail">by Sandy</p>
-            <p class="ligne"><span>90&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">110&nbsp;€</span></p>
+            <h3><button class="soin-bouton" type="button" data-fiche="skin_soul" aria-haspopup="dialog"><span class="soin-nom">«&#8239;Skin &amp; Soul&#8239;» by Sandy</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
+            <p class="detail">massage thérapeutique et dépouillement transgénérationnel</p>
+            <p class="ligne"><span>2&nbsp;h&nbsp;30 à 3&nbsp;h</span><span class="points" aria-hidden="true"></span><span class="prix">150&nbsp;€</span></p>
             <div class="fiche" id="fiche-skin_soul">
               <h4>Son histoire</h4>
-              <p>«&#8239;Skin &amp; Soul&#8239;», de la peau à l’âme&nbsp;: c’est le massage signature de Sandy, un soin à la fois physique et énergétique, pour le corps, l’âme et l’esprit. Elle y met au service de votre bien-être sa connaissance du corps et son écoute.</p>
+              <p>«&#8239;Skin &amp; Soul&#8239;», de la peau à l’âme&nbsp;: c’est le soin signature de Sandy. Le massage thérapeutique et le dépouillement transgénérationnel sont complémentaires et indissociables&nbsp;: ils forment un seul soin, de 2&nbsp;h&nbsp;30 à 3&nbsp;h.</p>
+              <p>Nous héritons de l’histoire et des blessures de nos ancêtres. Le dépouillement est le fruit de l’expérience et des propres recherches de Sandy, après les non-dits autour de son père et de sa grand-mère maternelle. Il aide à libérer et guérir les lignées maternelle et paternelle, chez la femme comme chez l’homme.</p>
+              <h4>Sa philosophie</h4>
+              <p>Prendre soin de l’être humain dans sa globalité&nbsp;:</p>
+              <ul class="fiche-liste">
+                <li><strong>Le corps</strong>&nbsp;: l’être physique, ses sensations et son rapport au monde.</li>
+                <li><strong>L’énergie</strong>&nbsp;: la dimension vitale et les forces qui traversent l’existence.</li>
+                <li><strong>Les ancêtres</strong>&nbsp;: la filiation, la mémoire et le lien entre les générations.</li>
+                <li><strong>Le collectif</strong>&nbsp;: la famille, la communauté et l’appartenance.</li>
+                <li><strong>La spiritualité</strong>&nbsp;: le rapport au sacré, aux origines et à ce qui dépasse le visible.</li>
+              </ul>
               <h4>Ses bienfaits</h4>
               <ul class="fiche-bienfaits">
                 <li>Le soin le plus complet de la carte</li>
                 <li>Le corps et l’esprit, ensemble</li>
-                <li>Toute l’expertise de Sandy</li>
-              </ul>
-            </div>
-          </li>
-          <li class="soin" data-appel="sandy">
-            <h3><button class="soin-bouton" type="button" data-fiche="transgenerationnel" aria-haspopup="dialog"><span class="soin-nom">Soin de dépouillement transgénérationnel</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
-            <p class="ligne ligne-seule"><span class="prix">50&nbsp;€</span></p>
-            <div class="fiche" id="fiche-transgenerationnel">
-              <h4>Son histoire</h4>
-              <p>Nous héritons de l’histoire et des blessures de nos ancêtres. Ce soin est le fruit de l’expérience et des propres recherches de Sandy, après les non-dits autour de son père et de sa grand-mère maternelle. Ce soin aide à libérer et guérir les lignées maternelle et paternelle, chez la femme comme chez l’homme.</p>
-              <p>Ce soin est le complément du massage Skin&nbsp;&amp;&nbsp;Soul (prévoir 2&nbsp;h&nbsp;30).</p>
-              <h4>Ses bienfaits</h4>
-              <ul class="fiche-bienfaits">
                 <li>Prendre de la hauteur et accueillir son histoire familiale avec humilité</li>
                 <li>Se libérer de ce qui ne nous appartient pas</li>
                 <li>Un temps d’écoute bienveillant</li>
               </ul>
               <p class="fiche-note">Ce soin ne remplace pas un suivi médical.</p>
-            </div>
-          </li>
-          <li class="soin" data-appel="sandra">
-            <h3><button class="soin-bouton" type="button" data-fiche="enfant" aria-haspopup="dialog"><span class="soin-nom">Massage signature Sandra</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
-            <p class="detail">pour enfant</p>
-            <p class="ligne"><span>40&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">50&nbsp;€</span></p>
-            <div class="fiche" id="fiche-enfant">
-              <h4>Son esprit</h4>
-              <p>Un massage doux, enveloppant et rassurant, spécialement pensé pour les enfants&nbsp;: juste prendre le temps de se poser, de souffler et de se laisser porter par la douceur des gestes.</p>
-              <p>Parce que prendre soin de soi et de ses émotions, ça s’apprend dès le plus jeune âge. Ce n’est pas demander à l’enfant de se confier, c’est lui permettre de se sentir suffisamment en confiance pour simplement être.</p>
-              <h4>Ses bienfaits</h4>
-              <ul class="fiche-bienfaits">
-                <li>Un instant de douceur, rien que pour lui</li>
-                <li>Se poser, souffler et se laisser porter</li>
-                <li>Se sentir en confiance pour simplement être</li>
-              </ul>
             </div>
           </li>
         </ul>
@@ -412,6 +443,7 @@
             <p class="bon-ligne bon-format">Massage en duo d’une heure</p>
             <p class="bon-ligne bon-style">“Massage du monde”</p>
             <p class="bon-message"></p>
+            <p class="bon-ligne bon-tel">Rendez-vous&nbsp;: Sandy 06&nbsp;77&nbsp;79&nbsp;72&nbsp;72 · Sandra 06&nbsp;46&nbsp;58&nbsp;68&nbsp;47</p>
           </div>
           <div class="bon-choix" hidden>
             <div>
@@ -424,13 +456,12 @@
                 <option value="reflexologie">Réflexologie plantaire et palmaire Sérénita — 20 min</option>
                 <option value="dos">Massage du dos et cervicales — 40 min</option>
                 <option value="prenatal">Sérénita prénatal et postnatal — 60 min</option>
+                <option value="enfant">Massage signature Sandra pour enfant — 40 min</option>
                 <option value="monde">Massages du monde — 60 min</option>
                 <option value="quatre_mains">Sérénita 4 mains — 45 min</option>
                 <option value="duo" selected>Duo Sérénita — 60 min</option>
                 <option value="ventouses">Ventouses — 45 min</option>
-                <option value="skin_soul">Massage thérapeutique «&#8239;Skin &amp; Soul&#8239;» — 90 min</option>
-                <option value="transgenerationnel">Soin de dépouillement transgénérationnel</option>
-                <option value="enfant">Massage signature Sandra pour enfant — 40 min</option>
+                <option value="skin_soul">«&#8239;Skin &amp; Soul&#8239;» massage thérapeutique et dépouillement — 2 h 30 à 3 h</option>
               </select>
             </div>
             <div class="bon-choix-style">
@@ -453,7 +484,7 @@
             <li>Choisissez le soin à offrir dans <a href="#tarifs">la carte</a>.</li>
             <li>Appelez Sandy ou Sandra pour commander le bon.</li>
           </ol>
-          <p>Le bon est valable 1&nbsp;an.</p>
+          <p>Le bon est valable 1&nbsp;an. Réglez en espèces ou par chèque au salon, ou par virement Wero&nbsp;: le bon vous est envoyé par message ou par e-mail, avec les numéros de Sandy et Sandra pour prendre rendez-vous.</p>
           <div class="actions">
             <a class="bouton bouton-plein" href="tel:+33677797272">Appeler Sandy</a>
             <a class="bouton" href="tel:+33646586847">Appeler Sandra</a>
@@ -484,16 +515,27 @@
                 <li><span class="parcours-quand">À la naissance</span><p>Elle naît en siège&nbsp;: déjà, elle ne voulait pas venir au monde.</p></li>
                 <li><span class="parcours-quand">À 16&nbsp;ans</span><p>Opérée d’une hernie discale (L5-S1), elle vit avec un handicap. Elle y gagne une connaissance profonde du corps.</p></li>
                 <li><span class="parcours-quand">Au laboratoire</span><p>Salariée du laboratoire (le plus ancien en prescription de phytothérapie et d’aromathérapie), elle suit des formations scientifiques très poussées sur le corps humain et l’ensemble de ses systèmes.</p></li>
-                <li><span class="parcours-quand">À 40&nbsp;ans</span><p>Elle apprend que son père n’est pas son père biologique. Cette découverte la pousse à étudier le transgénérationnel, devenu sa spécialité&nbsp;: il permet de libérer les lignées maternelle et paternelle, chez la femme comme chez l’homme. C’est le sens de son soin de dépouillement et de réalignement.</p></li>
-                <li><span class="parcours-quand">Aujourd’hui</span><p>Maman de quatre enfants et mamie, sapeur-pompier volontaire et coach sportive diplômée d’État. Brisée dans tous ses corps, elle en tire une expertise juste et humble.</p></li>
+                <li><span class="parcours-quand">À 40&nbsp;ans</span><p>Elle apprend que son père n’est pas son père biologique, et qu’un non-dit entoure aussi sa grand-mère maternelle. Ces découvertes la poussent à étudier le transgénérationnel&nbsp;: les ancêtres et l’accueil de leur histoire, mais aussi la symbolique transgénérationnelle du prénom choisi, qui a lui aussi son histoire. C’est le sens de son soin de dépouillement et de réalignement&nbsp;: libérer les lignées maternelle et paternelle, chez la femme comme chez l’homme.</p></li>
+                <li><span class="parcours-quand">Aujourd’hui</span><p>Maman de quatre enfants, mamita, sapeur-pompier volontaire et coach sportive diplômée d’État, Sandy a été brisée dans tous ses corps, mais elle en tire une expertise juste et humble.</p></li>
+                <li><span class="parcours-quand">Au cœur de sa vie</span><p>La spiritualité tient une place essentielle dans sa vie&nbsp;: le rapport au sacré, aux origines et à ce qui dépasse le visible.</p></li>
               </ol>
-              <p class="signatures">Son massage signature&nbsp;: «&#8239;Skin &amp; Soul&#8239;».<br>Son soin signature&nbsp;: le dépouillement.</p>
+              <picture class="scene">
+                <source type="image/webp" srcset="img/spiritualite-couchant-640.webp 640w, img/spiritualite-couchant-1280.webp 1280w" sizes="(min-width: 600px) 27rem, 100vw">
+                <img src="img/spiritualite-couchant-640.jpg" srcset="img/spiritualite-couchant-640.jpg 640w, img/spiritualite-couchant-1280.jpg 1280w" sizes="(min-width: 600px) 27rem, 100vw"
+                     width="640" height="480" loading="lazy" alt="Palmiers au coucher du soleil, reflétés dans l’eau">
+              </picture>
+              <p class="signatures">Son soin signature&nbsp;: «&#8239;Skin &amp; Soul&#8239;», massage thérapeutique et dépouillement transgénérationnel.</p>
               <a class="bouton" href="tel:+33677797272">Appeler Sandy</a>
             </div>
           </article>
           <article class="accompagnante sans-photo" id="sandra" aria-labelledby="titre-sandra">
             <div class="accompagnante-texte">
               <h3 id="titre-sandra">Sandra</h3>
+              <picture class="scene">
+                <source type="image/webp" srcset="img/sandra-massage-640.webp 640w, img/sandra-massage-1120.webp 1120w" sizes="(min-width: 600px) 27rem, 100vw">
+                <img src="img/sandra-massage-640.jpg" srcset="img/sandra-massage-640.jpg 640w, img/sandra-massage-1120.jpg 1120w" sizes="(min-width: 600px) 27rem, 100vw"
+                     width="640" height="491" loading="lazy" alt="Sandra masse le dos d’une cliente dans une cabane en bambou">
+              </picture>
               <figure class="citation">
                 <blockquote><p>«&#8239;Tu es la personne la plus importante de ta vie.&#8239;»</p></blockquote>
               </figure>
@@ -502,7 +544,12 @@
                 <p>Au fil de son expérience, elle a compris combien il était important de prendre soin des parents aussi. Dans un quotidien où tout va vite, où l’on doit sans cesse avancer, on oublie souvent de s’accorder du temps, de souffler et de penser à soi.</p>
                 <p>Son propre parcours lui a également appris l’importance de cette écoute du corps. Ses douleurs physiques, les difficultés et les épreuves l’ont amenée à comprendre combien elles pouvaient prendre de place dans nos vies. Elle a appris à transformer ces expériences en force.</p>
                 <p>Aujourd’hui, elle a envie de mettre cette force, cette sensibilité et toute la belle énergie que la vie lui a transmise au service des autres. À travers ses massages, elle souhaite offrir bien plus qu’un soin&nbsp;: un moment d’écoute par le toucher, de douceur et de réconfort. Accompagner chacun à se reconnecter à son corps, à relâcher ses tensions et à retrouver un peu de légèreté.</p>
-                <p>Elle tient à remercier Sandy, qui l’a formée et lui a donné l’élan pour entreprendre cette nouvelle voie&nbsp;: une rencontre et une confiance qui lui ont donné envie de se lancer dans cette aventure de cœur à cœur.</p>
+                <p>Elle tient à remercier Sandy, qui l’a formée, lui a donné confiance et l’élan pour entreprendre cette nouvelle voie. Une amitié de cœur à sœur.</p>
+                <picture class="scene scene-coeur">
+                  <source type="image/webp" srcset="img/sandy-sandra-coeur-640.webp 640w, img/sandy-sandra-coeur-960.webp 960w" sizes="(min-width: 600px) 20rem, 80vw">
+                  <img src="img/sandy-sandra-coeur-640.jpg" srcset="img/sandy-sandra-coeur-640.jpg 640w, img/sandy-sandra-coeur-960.jpg 960w" sizes="(min-width: 600px) 20rem, 80vw"
+                       width="640" height="800" loading="lazy" alt="Sandy et Sandra main dans la main dans un fauteuil en forme de cœur, au bord de la mer">
+                </picture>
                 <p class="philosophie">Parce que prendre soin des autres commence aussi par apprendre à prendre soin de soi.</p>
                 <p>C’est cette philosophie qu’elle a envie de partager au sein de Maison Sérénita.</p>
               </div>
@@ -511,6 +558,37 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section sport" id="sport" aria-labelledby="titre-sport">
+      <div class="conteneur">
+        <h2 id="titre-sport">Sérénita Sport</h2>
+        <p class="chapo">Sérénita, c’est aussi des séances de coaching personnalisées ou en groupe (entreprises), avec du matériel et des exercices adaptés.</p>
+        <div class="sport-photos">
+          <picture>
+            <source type="image/webp" srcset="img/sport-equilibre-480.webp 480w, img/sport-equilibre-960.webp 960w" sizes="(min-width: 860px) 18rem, 33vw">
+            <img src="img/sport-equilibre-480.jpg" srcset="img/sport-equilibre-480.jpg 480w, img/sport-equilibre-960.jpg 960w" sizes="(min-width: 860px) 18rem, 33vw"
+                 width="480" height="600" loading="lazy" alt="Équilibre sur la tête sur un banc d’inversion, sur la plage">
+          </picture>
+          <picture>
+            <source type="image/webp" srcset="img/sport-vitrine-480.webp 480w, img/sport-vitrine-960.webp 960w" sizes="(min-width: 860px) 18rem, 33vw">
+            <img src="img/sport-vitrine-480.jpg" srcset="img/sport-vitrine-480.jpg 480w, img/sport-vitrine-960.jpg 960w" sizes="(min-width: 860px) 18rem, 33vw"
+                 width="480" height="449" loading="lazy" alt="Étirement devant la vitrine « Massage », à côté d’un mini-trampoline">
+          </picture>
+          <picture>
+            <source type="image/webp" srcset="img/sport-danse-480.webp 480w, img/sport-danse-960.webp 960w" sizes="(min-width: 860px) 18rem, 33vw">
+            <img src="img/sport-danse-480.jpg" srcset="img/sport-danse-480.jpg 480w, img/sport-danse-960.jpg 960w" sizes="(min-width: 860px) 18rem, 33vw"
+                 width="480" height="600" loading="lazy" alt="Silhouette d’une danseuse face au soleil, en danse primitive">
+          </picture>
+        </div>
+        <ul class="sport-offres">
+          <li><h3>Coaching personnalisé</h3><p>Des séances pour vous seul(e), avec du matériel et des exercices adaptés.</p></li>
+          <li><h3>En groupe</h3><p>Des séances collectives, aussi pour les entreprises.</p></li>
+          <li><h3>Danse primitive</h3><p>En solo ou en groupe.</p></li>
+        </ul>
+        <p class="sport-coach">Sandy est coach diplômée d’État, spécialisée en Pilates, sophrologie et posturologie.</p>
+        <a class="bouton bouton-plein" href="tel:+33677797272">Appeler Sandy</a>
       </div>
     </section>
 
@@ -586,11 +664,11 @@
           </details>
           <details>
             <summary>Peut-on offrir un massage&nbsp;?</summary>
-            <p>Oui, avec un <a href="#offrir">bon cadeau</a> valable 1&nbsp;an, à régler au salon en espèces ou par carte.</p>
+            <p>Oui, avec un <a href="#offrir">bon cadeau</a> valable 1&nbsp;an, à régler en espèces ou par chèque au salon, ou par virement Wero. Le bon est envoyé par message ou par e-mail.</p>
           </details>
           <details>
             <summary>Combien coûte un massage&nbsp;?</summary>
-            <p>De 30&nbsp;€ pour un soin de 20&nbsp;minutes à 140&nbsp;€ pour le Duo Sérénita. Tous les prix sont dans <a href="#tarifs">la carte des soins</a>.</p>
+            <p>De 30&nbsp;€ pour un soin de 20&nbsp;minutes à 150&nbsp;€ pour le soin complet «&#8239;Skin &amp; Soul&#8239;». Tous les prix sont dans <a href="#tarifs">la carte des soins</a>.</p>
           </details>
           <details>
             <summary>Ces soins sont-ils médicaux&nbsp;?</summary>
@@ -631,6 +709,6 @@
     <a href="tel:+33646586847">Appeler Sandra</a>
   </nav>
   <script src="js/soins.js?v=3" defer></script>
-  <script src="js/bon.js?v=4" defer></script>
+  <script src="js/bon.js?v=5" defer></script>
 </body>
 </html>

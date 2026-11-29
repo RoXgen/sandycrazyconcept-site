@@ -21,7 +21,8 @@ SOINS = [
     dict(cle="visage", nom="Sérénita facial", detail="with Chilean rosehip oil", lignes=[("20&nbsp;min", "€30")],
          histoire="Rosehip grows wild in the Andes. In Chile, its seeds are pressed to make a precious oil, known for caring for the skin. The treatment pairs it with slow movements across the whole face.",
          bienfaits=["Relaxes the features and the jaw", "Nourished, supple skin", "Twenty minutes of complete calm"]),
-    dict(cle="reflexologie", nom="Sérénita foot and hand reflexology", lignes=[("20&nbsp;min", "€30")],
+    dict(cle="reflexologie", nom="Sérénita foot and hand reflexology", photo=("reflexologie", 640, 676, 1004, "Two hands pressing the sole of a foot during a reflexology session"),
+         lignes=[("20&nbsp;min", "€30")],
          titre="How it works",
          histoire_html=[
              "<p>Each foot has around 7,000 nerve endings. Touch, pressure, movement and stimulation of the soles can, in particular, influence:</p>",
@@ -34,36 +35,14 @@ SOINS = [
              "<p>So the foot is not simply something to stand on: it is a true interface. The treatment uses gentle pressure on the feet and hands.</p>",
          ],
          bienfaits=["Deep relaxation, from head to toe", "Lighter feet and hands", "Twenty minutes to refocus"]),
-    dict(cle="dos", nom="Back and neck massage", lignes=[("40&nbsp;min", "€50")],
+    dict(cle="dos", nom="Back and neck massage", photo=("dos-cervicales", 640, 800, 813, "Massage of the neck and shoulders of a client lying down"),
+         lignes=[("40&nbsp;min", "€50")],
          histoire="Our backs carry the weight of our days: screens, lifting, stress. This treatment focuses where tension builds up most, from the lower back to the neck.",
          bienfaits=["Targets the tensest areas", "Helps loosen the neck and shoulders", "A feeling of lightness as you leave"]),
     dict(cle="prenatal", nom="Sérénita pregnancy and postnatal", lignes=[("60&nbsp;min", "€80")],
          histoire="In many cultures, pregnant women and new mothers receive massages to see them through this unique time. This treatment carries on that tradition: a suitable set-up, gentle movements and time for yourself.",
          bienfaits=["Eases the feeling of heavy legs and a loaded back", "A calm moment during pregnancy", "After the birth, reconnect with your body"],
          note="During pregnancy, talk to your midwife or doctor before your appointment."),
-    dict(cle="monde", nom="Massages of the world", detail="Intuitive, energy-based treatment", lignes=[("60&nbsp;min", "€80")],
-         histoire="Hawaiian lomi-lomi, Indian abhyanga, Swedish massage: every continent has its own way of touch. This intuitive, energy-based treatment draws on them and adapts to what your body expresses that day.",
-         bienfaits=["A journey for the senses, without leaving Gruissan", "A treatment tuned to how you feel that day", "Deep relaxation of body and mind"]),
-    dict(cle="quatre_mains", nom="Sérénita four-hand massage", detail="with Sandy and Sandra", lignes=[("45&nbsp;min", "€120")],
-         histoire="Two companions, mirrored movements: with four hands, the body no longer knows which hand to follow and finally surrenders. Sandy and Sandra synchronise their movements so that they become one.",
-         bienfaits=["Relaxation that comes faster", "A fully enveloping sensation", "A rare experience, to try at least once"]),
-    dict(cle="duo", nom="Sérénita Duo", detail="with Sandy and Sandra", lignes=[("60&nbsp;min", "€140")],
-         histoire="The duo is enjoyed by two, side by side: each person receives their own massage at the same time. A shared moment, as a couple, with friends or with family.",
-         bienfaits=["Share a true moment of relaxation", "A lovely gift idea for two", "Each with their own massage, at the same pace"]),
-    dict(cle="ventouses", nom="Cupping", detail="Chinese medicine", lignes=[("45&nbsp;min", "€60")],
-         histoire="Cupping is one of the oldest known practices: traces of it are found in ancient Egypt and in ancient China, where animal horns, then bamboo, were used. Placed on the skin, the cups create a gentle suction.",
-         bienfaits=["A feeling of release in tense areas", "An ancestral technique, revisited", "An invigorating treatment, unlike a classic massage"],
-         note="Cupping can leave round marks for a few days."),
-    dict(cle="skin_soul", appel="sandy", nom="“Skin &amp; Soul” therapeutic massage", detail="by Sandy", lignes=[("90&nbsp;min", "€110")],
-         histoire="“Skin &amp; Soul”, from the skin to the soul: Sandy’s signature massage, a treatment that is both physical and energetic, for the body, the soul and the mind. She puts her knowledge of the body and her attentiveness at the service of your well-being.",
-         bienfaits=["The most complete treatment on the menu", "Body and mind, together", "All of Sandy’s expertise"]),
-    dict(cle="transgenerationnel", appel="sandy", nom="Transgenerational release session", lignes=[(None, "€50")],
-         histoire_html=[
-             "<p>We inherit the history and the wounds of our ancestors. This session is the fruit of Sandy’s experience and her own research, after the things left unsaid about her father and her maternal grandmother. This session helps release and heal the maternal and paternal lines, for women and men alike.</p>",
-             "<p>This session complements the Skin&nbsp;&amp;&nbsp;Soul massage (allow 2&nbsp;hours 30&nbsp;minutes).</p>",
-         ],
-         bienfaits=["Rise above and embrace your family history with humility", "Let go of what does not belong to you", "A caring time to listen and to talk"],
-         note="This session does not replace medical care."),
     dict(cle="enfant", appel="sandra", nom="Sandra’s signature massage", detail="for children", lignes=[("40&nbsp;min", "€50")],
          titre="Its spirit",
          histoire_html=[
@@ -71,7 +50,55 @@ SOINS = [
              "<p>Because caring for yourself and your emotions is something you learn from a very young age. It is not about asking the child to open up, but about helping them feel safe enough to simply be.</p>",
          ],
          bienfaits=["A moment of gentleness, just for them", "Settle, breathe and be carried along", "Feel safe enough to simply be"]),
+    dict(cle="monde", nom="Massages of the world", detail="Intuitive, energy-based treatment", lignes=[("60&nbsp;min", "€80")],
+         histoire="Hawaiian lomi-lomi, Indian abhyanga, Swedish massage: every continent has its own way of touch. This intuitive, energy-based treatment draws on them and adapts to what your body expresses that day.",
+         bienfaits=["A journey for the senses, without leaving Gruissan", "A treatment tuned to how you feel that day", "Deep relaxation of body and mind"]),
+    dict(cle="quatre_mains", nom="Sérénita four-hand massage", detail="with Sandy and Sandra", photo=("quatre-mains", 640, 628, 1088, "Sandy and Sandra massaging a client together, with four hands"),
+         lignes=[("45&nbsp;min", "€120")],
+         histoire="Two companions, mirrored movements: with four hands, the body no longer knows which hand to follow and finally surrenders. Sandy and Sandra synchronise their movements so that they become one.",
+         bienfaits=["Relaxation that comes faster", "A fully enveloping sensation", "A rare experience, to try at least once"]),
+    dict(cle="duo", nom="Sérénita Duo", detail="with Sandy and Sandra", lignes=[("60&nbsp;min", "€140")],
+         histoire="The duo is enjoyed by two, side by side: each person receives their own massage at the same time. A shared moment, as a couple, with friends or with family.",
+         bienfaits=["Share a true moment of relaxation", "A lovely gift idea for two", "Each with their own massage, at the same pace"]),
+    dict(cle="ventouses", nom="Cupping", detail="Chinese medicine", photo=("ventouses", 640, 800, 1152, "Glass cups placed on the upper back and neck of a client"),
+         lignes=[("45&nbsp;min", "€60")],
+         histoire="Cupping is one of the oldest known practices: traces of it are found in ancient Egypt and in ancient China, where animal horns, then bamboo, were used. Placed on the skin, the cups create a gentle suction.",
+         bienfaits=["A feeling of release in tense areas", "An ancestral technique, revisited", "An invigorating treatment, unlike a classic massage"],
+         note="Cupping can leave round marks for a few days."),
+    dict(cle="skin_soul", appel="sandy", nom="“Skin &amp; Soul” by Sandy", detail="therapeutic massage and transgenerational release", lignes=[("2&nbsp;h&nbsp;30 to 3&nbsp;h", "€150")],
+         histoire_html=[
+             "<p>“Skin &amp; Soul”, from the skin to the soul: Sandy’s signature treatment. The therapeutic massage and the transgenerational release are complementary and inseparable: they form a single treatment, lasting 2&nbsp;h&nbsp;30 to 3&nbsp;h.</p>",
+             "<p>We inherit the history and the wounds of our ancestors. The release session is the fruit of Sandy’s experience and her own research, after the things left unsaid about her father and her maternal grandmother. It helps release and heal the maternal and paternal lines, for women and men alike.</p>",
+         ],
+         apres_html=[
+             "<h4>Its philosophy</h4>",
+             "<p>Caring for the human being as a whole:</p>",
+             '<ul class="fiche-liste">',
+             "  <li><strong>The body</strong>: the physical being, its sensations and its relationship to the world.</li>",
+             "  <li><strong>Energy</strong>: the vital dimension and the forces that run through existence.</li>",
+             "  <li><strong>The ancestors</strong>: lineage, memory and the bond between generations.</li>",
+             "  <li><strong>The collective</strong>: family, community and belonging.</li>",
+             "  <li><strong>Spirituality</strong>: our relationship to the sacred, to our origins and to what lies beyond the visible.</li>",
+             "</ul>",
+         ],
+         bienfaits=["The most complete treatment on the menu", "Body and mind, together", "Rise above and embrace your family history with humility", "Let go of what does not belong to you", "A caring time to listen and to talk"],
+         note="This treatment does not replace medical care."),
 ]
+
+
+FICHE_SIZES = "(min-width: 640px) 32rem, 92vw"
+
+
+def photo_html(nom, w1, h1, w2, alt):
+    return [
+        '              <figure class="fiche-photo">',
+        '                <picture>',
+        '                  <source type="image/webp" srcset="img/%s-%d.webp %dw, img/%s-%d.webp %dw" sizes="%s">' % (nom, w1, w1, nom, w2, w2, FICHE_SIZES),
+        '                  <img src="img/%s-%d.jpg" srcset="img/%s-%d.jpg %dw, img/%s-%d.jpg %dw" sizes="%s"' % (nom, w1, nom, w1, w1, nom, w2, w2, FICHE_SIZES),
+        '                       width="%d" height="%d" loading="lazy" alt="%s">' % (w1, h1, alt),
+        '                </picture>',
+        '              </figure>',
+    ]
 
 
 def soin_html(soin):
@@ -87,11 +114,15 @@ def soin_html(soin):
         else:
             out.append('            <p class="ligne ligne-seule"><span class="prix">%s</span></p>' % prix)
     out.append('            <div class="fiche" id="fiche-%s">' % soin["cle"])
+    if soin.get("photo"):
+        out.extend(photo_html(*soin["photo"]))
     out.append('              <h4>%s</h4>' % soin.get("titre", "Its story"))
     if soin.get("histoire_html"):
         out.extend('              ' + ligne for ligne in soin["histoire_html"])
     else:
         out.append('              <p>%s</p>' % soin["histoire"])
+    if soin.get("apres_html"):
+        out.extend('              ' + ligne for ligne in soin["apres_html"])
     out.append('              <h4>Its benefits</h4>')
     out.append('              <ul class="fiche-bienfaits">')
     out.extend('                <li>%s</li>' % b for b in soin["bienfaits"])
@@ -110,8 +141,8 @@ FAQ = [
     ("What if I need to cancel?", "Please let us know at least 24&nbsp;hours in advance, by phone."),
     ("Can I have a massage while pregnant?", "Yes, that is what the Sérénita pregnancy and postnatal treatment (60&nbsp;min, €80) is for. Talk to your midwife or doctor before your appointment."),
     ("Are the massages suitable for children?", "Yes. Sérénita massages young and old alike, from babies to adults, including people with disabilities. Sandra also offers a massage designed for children (40&nbsp;min, €50)."),
-    ("Can I give a massage as a gift?", 'Yes, with a <a href="#offrir">gift voucher</a> valid for 1&nbsp;year, paid at the salon by cash or card.'),
-    ("How much does a massage cost?", 'From €30 for a 20-minute treatment to €140 for the Sérénita Duo. All prices are on <a href="#tarifs">the treatment menu</a>.'),
+    ("Can I give a massage as a gift?", 'Yes, with a <a href="#offrir">gift voucher</a> valid for 1&nbsp;year, paid by cash or cheque at the salon, or by Wero transfer. The voucher is sent to you by text message or e-mail.'),
+    ("How much does a massage cost?", 'From €30 for a 20-minute treatment to €150 for the complete “Skin &amp; Soul” treatment. All prices are on <a href="#tarifs">the treatment menu</a>.'),
     ("Are these medical treatments?", "No. They are well-being treatments: they do not replace medical advice or treatment."),
 ]
 
@@ -142,8 +173,7 @@ PAIRES = [
     ('<a class="bouton bouton-plein" href="#contact">Prendre rendez-vous</a>', '<a class="bouton bouton-plein" href="#contact">Book now</a>'),
     ('aria-label="Sandy : découvrir son histoire"', 'aria-label="Sandy: discover her story"'),
     ('<span class="decouvrir">Son histoire</span>', '<span class="decouvrir">Her story</span>'),
-    ('aria-label="Sandra : la découvrir"', 'aria-label="Sandra: discover"'),
-    ('<span class="decouvrir">Découvrir</span>', '<span class="decouvrir">Discover</span>'),
+    ('aria-label="Sandra : découvrir son histoire"', 'aria-label="Sandra: discover her story"'),
     ("Massages &amp; soins thérapeutiques à Gruissan</h1>", "Massages &amp; therapeutic treatments in Gruissan</h1>"),
     ("Revenir à soi par le corps, le toucher et la présence, par des mains expertes qui écoutent là où les mots ne suffisent plus.",
      "Come back to yourself through the body, touch and presence, with expert hands that listen where words are no longer enough."),
@@ -160,6 +190,17 @@ PAIRES = [
      "“We care for the whole person: physical body, emotional body and energy body.”"),
     ('alt="Une accompagnante Sérénita masse le dos d’un enfant allongé"', 'alt="A Sérénita companion massages the back of a child lying down"'),
     (">Des soins pour tous</h2>", ">Treatments for everyone</h2>"),
+    ('alt="Une main tient doucement celle d’une personne âgée"', 'alt="A hand gently holding an older person’s hand"'),
+    ('<li><a href="#sport">Sport</a></li>', '<li><a href="#sport">Sport</a></li>'),
+    ('>Sérénita Sport</h2>', '>Sérénita Sport</h2>'),
+    ("Sérénita, c’est aussi des séances de coaching personnalisées ou en groupe (entreprises), avec du matériel et des exercices adaptés.", "Sérénita also offers personal or group coaching sessions (including for companies), with suitable equipment and exercises."),
+    ('alt="Équilibre sur la tête sur un banc d’inversion, sur la plage"', 'alt="Headstand on an inversion bench, on the beach"'),
+    ('alt="Étirement devant la vitrine « Massage », à côté d’un mini-trampoline"', 'alt="Stretching in front of the “Massage” shop window, next to a mini trampoline"'),
+    ('alt="Silhouette d’une danseuse face au soleil, en danse primitive"', 'alt="Silhouette of a dancer facing the sun, in primitive dance"'),
+    ("<h3>Coaching personnalisé</h3><p>Des séances pour vous seul(e), avec du matériel et des exercices adaptés.</p>", "<h3>Personal coaching</h3><p>One-to-one sessions, with suitable equipment and exercises.</p>"),
+    ("<h3>En groupe</h3><p>Des séances collectives, aussi pour les entreprises.</p>", "<h3>In a group</h3><p>Group sessions, for companies too.</p>"),
+    ("<h3>Danse primitive</h3><p>En solo ou en groupe.</p>", "<h3>Primitive dance</h3><p>Solo or in a group.</p>"),
+    ("Sandy est coach diplômée d’État, spécialisée en Pilates, sophrologie et posturologie.", "Sandy is a state-certified coach, specialising in Pilates, sophrology and posturology."),
     ("Le bien-être n’a pas d’âge, ni de différence. Des massages et des soins pour tous, à chaque étape de la vie.",
      "Well-being has no age and makes no distinction. Massages and treatments for everyone, at every stage of life."),
     ("<li>Nourrissons</li>", "<li>Babies</li>"),
@@ -190,8 +231,7 @@ PAIRES = [
     ('<option value="quatre_mains">Sérénita 4 mains — 45 min</option>', '<option value="quatre_mains">Sérénita four-hand massage — 45 min</option>'),
     ('<option value="duo" selected>Duo Sérénita — 60 min</option>', '<option value="duo" selected>Sérénita Duo — 60 min</option>'),
     ('<option value="ventouses">Ventouses — 45 min</option>', '<option value="ventouses">Cupping — 45 min</option>'),
-    ('<option value="skin_soul">Massage thérapeutique «&#8239;Skin &amp; Soul&#8239;» — 90 min</option>', '<option value="skin_soul">“Skin &amp; Soul” therapeutic massage — 90 min</option>'),
-    ('<option value="transgenerationnel">Soin de dépouillement transgénérationnel</option>', '<option value="transgenerationnel">Transgenerational release session</option>'),
+    ('<option value="skin_soul">«&#8239;Skin &amp; Soul&#8239;» massage thérapeutique et dépouillement — 2 h 30 à 3 h</option>', '<option value="skin_soul">“Skin &amp; Soul” therapeutic massage and release — 2 h 30 to 3 h</option>'),
     ('<option value="enfant">Massage signature Sandra pour enfant — 40 min</option>', '<option value="enfant">Sandra’s signature massage for children — 40 min</option>'),
     ("<label for=\"bon-style\">Style du massage en duo</label>", "<label for=\"bon-style\">Duo massage style</label>"),
     ('<option value="monde" selected>Massage du monde</option>', '<option value="monde" selected>Massages of the world</option>'),
@@ -212,7 +252,8 @@ PAIRES = [
      "A birthday, a mum-to-be, a thank-you: give the treatment of your choice with a Sérénita gift voucher."),
     ('<li>Choisissez le soin à offrir dans <a href="#tarifs">la carte</a>.</li>', '<li>Choose the treatment from <a href="#tarifs">the menu</a>.</li>'),
     ("<li>Appelez Sandy ou Sandra pour commander le bon.</li>", "<li>Call Sandy or Sandra to order the voucher.</li>"),
-    ("<p>Le bon est valable 1&nbsp;an.</p>", "<p>The voucher is valid for 1&nbsp;year.</p>"),
+    ("<p>Le bon est valable 1&nbsp;an. Réglez en espèces ou par chèque au salon, ou par virement Wero&nbsp;: le bon vous est envoyé par message ou par e-mail, avec les numéros de Sandy et Sandra pour prendre rendez-vous.</p>",
+     "<p>The voucher is valid for 1&nbsp;year. Pay by cash or cheque at the salon, or by Wero transfer: the voucher is sent to you by text message or e-mail, with Sandy’s and Sandra’s numbers to book your appointment.</p>"),
     ("Sandy et Sandra vous reçoivent pour un massage en solo, en duo ou à quatre mains.", "Sandy and Sandra welcome you for a solo, duo or four-hand massage."),
     ('alt="Sandy et Sandra, de dos, en tenue Sérénita, pendant un massage à quatre mains"',
      'alt="Sandy and Sandra, seen from behind in Sérénita tops, during a four-hand massage"'),
@@ -225,12 +266,16 @@ PAIRES = [
     ('<span class="parcours-quand">À la naissance</span>', '<span class="parcours-quand">At birth</span>'),
     ("Elle naît en siège&nbsp;: déjà, elle ne voulait pas venir au monde.", "She is born breech: already, she did not want to come into the world."),
     ('<span class="parcours-quand">À 40&nbsp;ans</span>', '<span class="parcours-quand">At 40</span>'),
-    ("Elle apprend que son père n’est pas son père biologique. Cette découverte la pousse à étudier le transgénérationnel, devenu sa spécialité&nbsp;: il permet de libérer les lignées maternelle et paternelle, chez la femme comme chez l’homme. C’est le sens de son soin de dépouillement et de réalignement.",
-     "She learns that her father is not her biological father. This discovery leads her to study transgenerational work, which has become her speciality: it helps free the maternal and paternal lines, for women and men alike. That is the meaning of her release and realignment session."),
+    ("Elle apprend que son père n’est pas son père biologique, et qu’un non-dit entoure aussi sa grand-mère maternelle. Ces découvertes la poussent à étudier le transgénérationnel&nbsp;: les ancêtres et l’accueil de leur histoire, mais aussi la symbolique transgénérationnelle du prénom choisi, qui a lui aussi son histoire. C’est le sens de son soin de dépouillement et de réalignement&nbsp;: libérer les lignées maternelle et paternelle, chez la femme comme chez l’homme.",
+     "She learns that her father is not her biological father, and that her maternal grandmother is also surrounded by things left unsaid. These discoveries lead her to study transgenerational work: the ancestors and embracing their history, but also the transgenerational symbolism of the first name chosen, which has its own history too. This is the meaning of her release and realignment session: freeing the maternal and paternal lines, for women and men alike."),
     ('<span class="parcours-quand">Aujourd’hui</span>', '<span class="parcours-quand">Today</span>'),
-    ("Maman de quatre enfants et mamie, sapeur-pompier volontaire et coach sportive diplômée d’État. Brisée dans tous ses corps, elle en tire une expertise juste et humble.",
-     "Mother of four and a grandmother, volunteer firefighter and state-certified sports coach. Broken in all her bodies, she draws from it a fair and humble expertise."),
-    ("Son massage signature&nbsp;: «&#8239;Skin &amp; Soul&#8239;».<br>Son soin signature&nbsp;: le dépouillement.", "Her signature massage: “Skin &amp; Soul”.<br>Her signature treatment: the transgenerational release."),
+    ("Maman de quatre enfants, mamita, sapeur-pompier volontaire et coach sportive diplômée d’État, Sandy a été brisée dans tous ses corps, mais elle en tire une expertise juste et humble.",
+     "Mother of four, “mamita”, volunteer firefighter and state-certified sports coach, Sandy has been broken in all her bodies, but she draws from it a fair and humble expertise."),
+    ('<span class="parcours-quand">Au cœur de sa vie</span>', '<span class="parcours-quand">At the heart of her life</span>'),
+    ("La spiritualité tient une place essentielle dans sa vie&nbsp;: le rapport au sacré, aux origines et à ce qui dépasse le visible.",
+     "Spirituality holds an essential place in her life: her relationship to the sacred, to her origins and to what lies beyond the visible."),
+    ('alt="Palmiers au coucher du soleil, reflétés dans l’eau"', 'alt="Palm trees at sunset, reflected in the water"'),
+    ("Son soin signature&nbsp;: «&#8239;Skin &amp; Soul&#8239;», massage thérapeutique et dépouillement transgénérationnel.", "Her signature treatment: “Skin &amp; Soul”, therapeutic massage and transgenerational release."),
     ("«&#8239;Tu es la personne la plus importante de ta vie.&#8239;»", "“You are the most important person in your life.”"),
     ("Pendant 22&nbsp;ans, Sandra a accompagné les enfants et leurs parents en tant qu’accompagnatrice parentale. Des années riches de rencontres, d’écoute et de partage, qui lui ont appris à observer, à comprendre les émotions et à accueillir chacun avec bienveillance et intuition.",
      "For 22&nbsp;years, Sandra supported children and their parents as a parenting support worker. Years full of encounters, listening and sharing, which taught her to observe, to understand emotions and to welcome everyone with kindness and intuition."),
@@ -240,8 +285,10 @@ PAIRES = [
      "Her own journey also taught her the importance of listening to the body. Physical pain, hardships and trials led her to understand how much room they can take up in our lives. She learned to turn these experiences into strength."),
     ("Aujourd’hui, elle a envie de mettre cette force, cette sensibilité et toute la belle énergie que la vie lui a transmise au service des autres. À travers ses massages, elle souhaite offrir bien plus qu’un soin&nbsp;: un moment d’écoute par le toucher, de douceur et de réconfort. Accompagner chacun à se reconnecter à son corps, à relâcher ses tensions et à retrouver un peu de légèreté.",
      "Today, she wants to put this strength, this sensitivity and all the beautiful energy life has given her at the service of others. Through her massages, she wishes to offer much more than a treatment: a moment of listening through touch, of gentleness and comfort. Helping everyone reconnect with their body, release their tension and find a little lightness again."),
-    ("Elle tient à remercier Sandy, qui l’a formée et lui a donné l’élan pour entreprendre cette nouvelle voie&nbsp;: une rencontre et une confiance qui lui ont donné envie de se lancer dans cette aventure de cœur à cœur.",
-     "She wishes to thank Sandy, who trained her and gave her the impetus to take this new path: a meeting and a trust that made her want to embark on this heart-to-heart adventure."),
+    ("Elle tient à remercier Sandy, qui l’a formée, lui a donné confiance et l’élan pour entreprendre cette nouvelle voie. Une amitié de cœur à sœur.",
+     "She wishes to thank Sandy, who trained her and gave her the confidence and the impetus to take this new path. A heart-to-heart friendship, like sisters."),
+    ('alt="Sandy et Sandra main dans la main dans un fauteuil en forme de cœur, au bord de la mer"', 'alt="Sandy and Sandra holding hands in a heart-shaped wicker seat, by the sea"'),
+    ('alt="Sandra masse le dos d’une cliente dans une cabane en bambou"', 'alt="Sandra massaging a client’s back in a bamboo hut"'),
     ('<p class="philosophie">Parce que prendre soin des autres commence aussi par apprendre à prendre soin de soi.</p>',
      '<p class="philosophie">Because caring for others also begins with learning to care for yourself.</p>'),
     ("C’est cette philosophie qu’elle a envie de partager au sein de Maison Sérénita.", "This is the philosophy she wants to share at Maison Sérénita."),

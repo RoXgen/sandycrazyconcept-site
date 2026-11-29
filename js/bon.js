@@ -42,8 +42,7 @@
     quatre_mains: ["Massage de 45 minutes", "À quatre mains"],
     duo: ["Massage en duo d’une heure", null],
     ventouses: ["Soin de 45 minutes", "Ventouses"],
-    skin_soul: ["Massage de 90 minutes", "Skin & Soul"],
-    transgenerationnel: ["Soin de dépouillement", "Transgénérationnel"],
+    skin_soul: ["Soin de 2 h 30 à 3 heures", "Skin & Soul"],
     enfant: ["Massage enfant de 40 minutes", "Signature Sandra"]
   };
   var STYLES = { monde: "Massage du monde", huiles: "Huiles essentielles chaudes bio" };
@@ -64,7 +63,7 @@
     var facteur = 1;
     message.style.setProperty("--ajuste", "1");
     var taille = parseFloat(getComputedStyle(message).fontSize) || 1;
-    while (facteur > 0.55 && message.scrollHeight > taille * facteur * 1.08 * 2 + 2) {
+    while (facteur > 0.55 && message.scrollHeight > taille * facteur * 2 + 2) {
       facteur -= 0.05;
       message.style.setProperty("--ajuste", String(facteur));
     }
