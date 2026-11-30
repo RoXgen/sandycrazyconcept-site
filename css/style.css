@@ -751,6 +751,43 @@ a:hover { color: var(--or-vif); }
 .pied img { width: 9rem; margin: 0 auto 1rem; }
 .pied p { margin: 0.3rem 0; }
 
+/* Samsung Internet en mode sombre (classe posée dans <head>) : ce navigateur repeint lui-même les pages claires
+   sans tenir compte de color-scheme. Dans ce cas seulement : accueil et Sport en brun et or, boutons dorés
+   en contour doré, pour garder le style du site au lieu d'un gris terne (30/11). */
+.samsung-sombre .accueil { background: var(--ecorce); color: var(--sable); border-bottom-color: rgba(225, 186, 125, 0.4); }
+.samsung-sombre .portrait, .samsung-sombre .portrait:hover { color: var(--sable); }
+.samsung-sombre .portrait:first-child img { content: url("../img/detoure-sandy.png"); aspect-ratio: 249 / 310; }
+.samsung-sombre .portrait:last-child img { content: url("../img/detoure-sandra.png"); aspect-ratio: 248 / 310; }
+.samsung-sombre .triptyque-logo img { content: url("../img/logo-serenita-or.png"); aspect-ratio: 640 / 394; }
+.samsung-sombre .portrait .prenom-script { color: var(--or-vif); }
+.samsung-sombre .portrait .decouvrir { color: var(--sable-doux); text-decoration-color: rgba(225, 186, 125, 0.45); }
+.samsung-sombre .portrait:hover .decouvrir { color: var(--or-vif); }
+.samsung-sombre .accueil h1 { color: var(--or-patine); }
+.samsung-sombre .accueil .intro { color: var(--sable); }
+.samsung-sombre .accueil .lieu-court, .samsung-sombre .accueil .avis-google a { color: var(--sable-doux); }
+.samsung-sombre .accueil .avis-google .etoiles { color: var(--or-vif); }
+.samsung-sombre .accueil .appels a { background: rgba(36, 22, 8, 0.55); border-color: var(--or-patine); color: var(--sable); }
+.samsung-sombre .accueil .appels .prenom { color: var(--or-vif); }
+.samsung-sombre .accueil :focus-visible, .samsung-sombre .sport :focus-visible { outline-color: var(--or-vif); }
+.samsung-sombre .sport { background: var(--ecorce-claire); color: var(--sable); }
+.samsung-sombre .sport h2, .samsung-sombre .sport-offres h3 { color: var(--or-patine); }
+.samsung-sombre .sport .chapo { color: var(--sable); }
+.samsung-sombre .sport-coach, .samsung-sombre .sport-2017 figcaption { color: var(--sable-doux); }
+.samsung-sombre .bouton-plein, .samsung-sombre .barre-appel a { background: transparent; border: 1px solid var(--or-patine); color: var(--or-vif); }
+.samsung-sombre .bouton-plein:hover, .samsung-sombre .barre-appel a:hover { background: rgba(225, 186, 125, 0.14); color: var(--or-vif); }
+.samsung-sombre .pastilles input:checked + span { background: transparent; border-color: var(--or-vif); color: var(--or-vif); box-shadow: inset 0 0 0 1px var(--or-vif); }
+/* Textes du bon cadeau (posés sur l'image claire) : Samsung éclaircit les textes foncés, mais pas les fonds foncés.
+   Ils sont donc peints par un dégradé uni (background-clip: text), qui garde leur couleur. */
+.samsung-sombre .bon-format, .samsung-sombre .bon-style, .samsung-sombre .bon-message, .samsung-sombre .bon-tel {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.samsung-sombre .bon-format { background-image: linear-gradient(#3b2412, #3b2412); }
+.samsung-sombre .bon-style { background-image: linear-gradient(#ad7e2b, #ad7e2b); }
+.samsung-sombre .bon-message, .samsung-sombre .bon-tel { background-image: linear-gradient(#5a3a1e, #5a3a1e); }
+.samsung-sombre .qr img { padding: 0; background: none; }
+
 /* Barre d'appel sur téléphone */
 .barre-appel {
   position: fixed;

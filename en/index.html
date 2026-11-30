@@ -7,6 +7,18 @@
   <meta name="description" content="Massages and therapeutic treatments in Gruissan with Sandy and Sandra, 7 days a week, in their treatment room at the Sunrise Beach Hôtel, Plage des Chalets. Warm organic oil massage, facial, head, back and neck, pregnancy and postnatal, massages of the world, four-hand, duo, cupping, sports recovery, Skin &amp; Soul, transgenerational session. Booking by phone.">
   <meta name="theme-color" content="#2e1e10">
   <meta name="color-scheme" content="only light">
+  <script>
+    /* Samsung Internet en mode sombre repeint lui-même les pages claires (il ignore color-scheme) :
+       dans ce cas seulement, l'accueil passe en brun et or (classe samsung-sombre, voir css/style.css). */
+    (function () {
+      var racine = document.documentElement;
+      if (!/SamsungBrowser/.test(navigator.userAgent) || !window.matchMedia) { return; }
+      var sombre = window.matchMedia("(prefers-color-scheme: dark)");
+      function appliquer() { racine.classList.toggle("samsung-sombre", sombre.matches); }
+      appliquer();
+      if (sombre.addEventListener) { sombre.addEventListener("change", appliquer); }
+    })();
+  </script>
   <link rel="canonical" href="https://sandycrazyconcept.fr/en/">
   <link rel="alternate" hreflang="fr" href="https://sandycrazyconcept.fr/">
   <link rel="alternate" hreflang="en" href="https://sandycrazyconcept.fr/en/">
@@ -21,7 +33,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=18">
+  <link rel="stylesheet" href="../css/style.css?v=19">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
