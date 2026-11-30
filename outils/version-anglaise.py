@@ -59,6 +59,13 @@ SOINS = [
              "<p>During exercise, muscles contract relentlessly; afterwards, they often stay tight and stiff. Deep pressure, kneading and stretching help the muscle fibres relax, loosen the tissues and calm the nervous system: the body switches into recovery mode.</p>",
              "<p>For athletes of all levels, after an intense session, a competition or a long outing.</p>",
          ],
+         apres_html=[
+             "<h4>Its products</h4>",
+             '<ul class="fiche-liste">',
+             "  <li>Warming balm made with beeswax and essential oils of camphor, peppermint, clove and wintergreen;</li>",
+             "  <li>Organic green and white clay, with essential oils of camphor, peppermint, clove and wintergreen.</li>",
+             "</ul>",
+         ],
          bienfaits=["Relaxed muscles after exercise", "A feeling of regained suppleness", "A body ready for the next session"],
          apres_bienfaits_html=[
              "<h4>Subscription</h4>",
@@ -66,7 +73,7 @@ SOINS = [
              "<h4>For your events</h4>",
              "<p>Club, gym, race or tournament: we come to massage your athletes on site, indoors or on the beach.</p>",
          ],
-         note="This treatment does not replace medical care. If you are injured, ask a health professional first."),
+         note="This treatment does not replace medical care. If you are injured, ask a health professional first. Essential oils are not recommended during pregnancy and breastfeeding, for children, or in case of epilepsy, asthma, aspirin allergy or anticoagulant treatment: let us know and we will adapt the treatment."),
     dict(cle="prenatal", nom="Sérénita pregnancy and postnatal", lignes=[("60&nbsp;min", "€80")],
          histoire="In many cultures, pregnant women and new mothers receive massages to see them through this unique time. This treatment carries on that tradition: a suitable set-up, gentle movements and time for yourself.",
          bienfaits=["Eases the feeling of heavy legs and a loaded back", "A calm moment during pregnancy", "After the birth, reconnect with your body"],
@@ -225,12 +232,12 @@ PAIRES = [
     ('alt="Une main tient doucement celle d’une personne âgée"', 'alt="A hand gently holding an older person’s hand"'),
     ('<li><a href="#sport">Sport</a></li>', '<li><a href="#sport">Sport</a></li>'),
     ('>Sérénita Sport</h2>', '>Sérénita Sport</h2>'),
-    ("Sérénita, c’est aussi des séances de coaching personnalisées ou en groupe (entreprises), avec du matériel et des exercices adaptés.", "Sérénita also offers personal or group coaching sessions (including for companies), with suitable equipment and exercises."),
+    ("Sérénita, c’est aussi des séances de coaching personnalisées ou collectives, avec du matériel et des exercices adaptés.", "Sérénita also offers personal or group coaching sessions, with suitable equipment and exercises."),
     ('alt="Équilibre sur la tête sur un banc d’inversion, sur la plage"', 'alt="Headstand on an inversion bench, on the beach"'),
     ('alt="Étirement devant la vitrine « Massage », à côté d’un mini-trampoline"', 'alt="Stretching in front of the “Massage” shop window, next to a mini trampoline"'),
     ('alt="Silhouette d’une danseuse face au soleil, en danse primitive"', 'alt="Silhouette of a dancer facing the sun, in primitive dance"'),
-    ("<h3>Coaching personnalisé</h3><p>Des séances pour vous seul(e), avec du matériel et des exercices adaptés.</p>", "<h3>Personal coaching</h3><p>One-to-one sessions, with suitable equipment and exercises.</p>"),
-    ("<h3>En groupe</h3><p>Des séances collectives, aussi pour les entreprises.</p>", "<h3>In a group</h3><p>Group sessions, for companies too.</p>"),
+    ("<h3>Coaching personnalisé</h3><p>Des séances pour vous seul(e).</p>", "<h3>Personal coaching</h3><p>One-to-one sessions.</p>"),
+    ("<h3>Collectif</h3><p>Groupes, entreprises, séminaires, événementiels.</p>", "<h3>Group</h3><p>Groups, companies, seminars, events.</p>"),
     ("<h3>Danse primitive</h3><p>En solo ou en groupe.</p>", "<h3>Primitive dance</h3><p>Solo or in a group.</p>"),
     ("<h3>Récupération sportive</h3><p>Pour vos événements, nous venons masser vos sportifs en salle de sport ou sur la plage.</p>",
      "<h3>Sports recovery</h3><p>For your events, we come to massage your athletes at the gym or on the beach.</p>"),
@@ -388,10 +395,15 @@ def main():
     fr = (RACINE / "index.html").read_text(encoding="utf-8")
     en = fr
 
-    # Carte des soins
+    # Carte des soins, dans l'ordre de la carte française
     a = en.index('<ul class="soins">\n')
     b = en.index('        </ul>\n        <p class="rappel">', a)
-    en = en[:a] + '<ul class="soins">\n' + "".join(soin_html(s) for s in SOINS) + en[b:]
+    ordre = re.findall(r'data-fiche="([^"]+)"', en[a:b])
+    par_cle = {s["cle"]: s for s in SOINS}
+    if sorted(ordre) != sorted(par_cle):
+        print("Soins différents entre la carte française et SOINS :", sorted(set(ordre) ^ set(par_cle)))
+        sys.exit(1)
+    en = en[:a] + '<ul class="soins">\n' + "".join(soin_html(par_cle[c]) for c in ordre) + en[b:]
 
     # Questions fréquentes
     a = en.index('<div class="faq">\n')
