@@ -2,9 +2,11 @@
    Le soin choisi (et, pour le duo, le style du massage) s'inscrit sur la carte du bon,
    comme sur le bon remis au client ; l'occasion (Noël, Saint-Valentin…) change l'image de la carte
    (Noël proposé d'office du 15 novembre au 25 décembre, Saint-Valentin du 20 janvier au 14 février) ;
-   le message de la personne qui offre s'écrit sur l'aperçu.
-   Sans JavaScript, la carte montre le duo « Massage du monde », toutes occasions.
-   Aucun cookie, aucun appel externe : le message reste dans le navigateur. */
+   le message de la personne qui offre s'écrit sur l'aperçu ; le bon porte le numéro de la seule
+   accompagnante choisie (Sandy et Sandra encaissent chacune pour leur compte), imposée pour les soins
+   signature. « Commander » ouvre un SMS prérempli vers elle (soin, occasion, message, e-mail du client).
+   Sans JavaScript, la carte montre le duo « Massage du monde », toutes occasions, avec le numéro de Sandy.
+   Aucun cookie, aucun appel externe : rien n'est envoyé ni enregistré par le site. */
 (function () {
   "use strict";
 
@@ -28,6 +30,20 @@
   var message = carte.querySelector(".bon-message");
   var resume = choix.querySelector(".bon-resume");
   var anglais = document.documentElement.lang === "en";
+  var choixAccompagnante = choix.querySelectorAll('input[name="bon-accompagnante"]');
+  var aideAccompagnante = choix.querySelector(".bon-aide-accompagnante");
+  var champEmail = document.getElementById("bon-email");
+  var commander = document.getElementById("bon-commander");
+  var aideCommande = choix.querySelector(".bon-aide-commande");
+  var tel = carte.querySelector(".bon-tel");
+
+  // Chacune à son compte : le bon porte le numéro de celle qui le vend.
+  var ACCOMPAGNANTES = {
+    sandy: { nom: "Sandy", tel: "+33677797272", affiche: "06\u00a077\u00a079\u00a072\u00a072", international: "+33\u00a06\u00a077\u00a079\u00a072\u00a072" },
+    sandra: { nom: "Sandra", tel: "+33646586847", affiche: "06\u00a046\u00a058\u00a068\u00a047", international: "+33\u00a06\u00a046\u00a058\u00a068\u00a047" }
+  };
+  // Soins signature : une seule accompagnante possible.
+  var SIGNATURES = { skin_soul: "sandy", enfant: "sandra" };
 
   // Textes du bon, toujours en français comme le bon imprimé : [ligne du format, nom ou style du soin]
   var BONS = {
@@ -37,6 +53,7 @@
     visage: ["Soin de 20 minutes", "Visage Sérénita"],
     reflexologie: ["Soin de 20 minutes", "Réflexologie plantaire et palmaire"],
     dos: ["Massage de 40 minutes", "Dos et cervicales"],
+    recuperation: ["Massage d’une heure", "Récupération sportive"],
     prenatal: ["Massage d’une heure", "Prénatal et postnatal"],
     monde: ["Massage d’une heure", "Massage du monde"],
     quatre_mains: ["Massage de 45 minutes", "À quatre mains"],
@@ -104,6 +121,7 @@
     if (choisie && OCCASIONS.indexOf(choisie.value) >= 0) {
       texte += ", " + choisie.parentNode.textContent.trim();
     }
+    texte += ", " + ACCOMPAGNANTES[accompagnanteChoisie()].nom;
     resume.textContent = (anglais ? "Voucher preview: " : "Aperçu du bon : ") + texte + ".";
   }
 
@@ -122,9 +140,68 @@
     return "classique";
   }
 
+  function accompagnanteChoisie() {
+    for (var i = 0; i < choixAccompagnante.length; i++) {
+      if (choixAccompagnante[i].checked) { return choixAccompagnante[i].value; }
+    }
+    return "sandy";
+  }
+
+  // Soin signature : l'autre accompagnante est grisée.
+  function imposerAccompagnante() {
+    var imposee = SIGNATURES[soin.value] || null;
+    for (var i = 0; i < choixAccompagnante.length; i++) {
+      var r = choixAccompagnante[i];
+      r.disabled = !!imposee && r.value !== imposee;
+      if (imposee) { r.checked = r.value === imposee; }
+    }
+    if (aideAccompagnante) {
+      aideAccompagnante.hidden = !imposee;
+      if (imposee) {
+        aideAccompagnante.textContent = anglais
+          ? ACCOMPAGNANTES[imposee].nom + "’s signature treatment."
+          : "Soin signature de " + ACCOMPAGNANTES[imposee].nom + ".";
+      }
+    }
+  }
+
+  function texteSms(a) {
+    var soinTexte = soin.options[soin.selectedIndex].text;
+    if (soin.value === "duo") { soinTexte += " (" + style.options[style.selectedIndex].text + ")"; }
+    var choisie = occasionChoisie();
+    var occasionTexte = choisie && OCCASIONS.indexOf(choisie.value) >= 0 ? choisie.parentNode.textContent.trim() : "";
+    var mot = champMessage ? champMessage.value.replace(/\s+/g, " ").trim() : "";
+    var email = champEmail ? champEmail.value.trim() : "";
+    var lignes = anglais
+      ? ["Hello " + a.nom + ", I would like to order a Sérénita gift voucher:", "- Treatment: " + soinTexte]
+      : ["Bonjour " + a.nom + ", je souhaite commander un bon cadeau Sérénita :", "- Soin : " + soinTexte];
+    if (occasionTexte) { lignes.push((anglais ? "- Occasion: " : "- Occasion : ") + occasionTexte); }
+    if (mot) { lignes.push((anglais ? "- Message on the voucher: “" : "- Message sur le bon : « ") + mot + (anglais ? "”" : " »")); }
+    if (email) { lignes.push((anglais ? "- My e-mail to receive the voucher: " : "- Mon e-mail pour recevoir le bon : ") + email); }
+    lignes.push(anglais ? "How can I pay (cash, cheque or Wero)? Thank you!" : "Comment puis-je régler (espèces, chèque ou Wero) ? Merci !");
+    return lignes.join("\n");
+  }
+
+  // Numéro sur le bon et SMS de commande : ceux de l'accompagnante choisie.
+  function accompagnante() {
+    var a = ACCOMPAGNANTES[accompagnanteChoisie()];
+    if (tel) { tel.textContent = "Rendez-vous\u00a0: " + a.nom + " " + a.affiche; }
+    if (commander) {
+      commander.textContent = anglais ? "Order from " + a.nom + " by text message" : "Commander à " + a.nom + " par SMS";
+      commander.href = "sms:" + a.tel + "?&body=" + encodeURIComponent(texteSms(a));
+    }
+    if (aideCommande) {
+      aideCommande.textContent = anglais
+        ? "The text message contains your voucher: " + a.nom + " tells you how to pay, then sends it to you. On a computer, call " + a.international + ". Nothing is stored on this site."
+        : "Le SMS reprend votre bon\u00a0: " + a.nom + " vous dit comment régler, puis vous l’envoie. Sur ordinateur, appelez le " + a.affiche + ". Rien n’est enregistré sur ce site.";
+    }
+  }
+
   function changer() {
+    imposerAccompagnante();
     dessiner();
     annoncer();
+    accompagnante();
   }
 
   choix.hidden = false;
@@ -136,16 +213,22 @@
       for (var i = 0; i < radios.length; i++) { radios[i].checked = radios[i].value === saison; }
     }
     for (var j = 0; j < radios.length; j++) {
-      radios[j].addEventListener("change", function () { poserImage(); annoncer(); });
+      radios[j].addEventListener("change", function () { poserImage(); annoncer(); accompagnante(); });
     }
     poserImage();
   }
   soin.addEventListener("change", changer);
   style.addEventListener("change", changer);
-  if (champMessage) { champMessage.addEventListener("input", ecrireMessage); }
+  if (champMessage) { champMessage.addEventListener("input", function () { ecrireMessage(); accompagnante(); }); }
+  if (champEmail) { champEmail.addEventListener("input", accompagnante); }
+  for (var k = 0; k < choixAccompagnante.length; k++) {
+    choixAccompagnante[k].addEventListener("change", function () { annoncer(); accompagnante(); });
+  }
+  imposerAccompagnante();
   dessiner();
   ecrireMessage();
   annoncer();
+  accompagnante();
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { dessiner(); }); }
   if ("ResizeObserver" in window) {
     new ResizeObserver(function () { ajuster(format); ajuster(nom); ajusterMessage(); }).observe(carte);
