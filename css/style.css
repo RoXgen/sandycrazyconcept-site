@@ -417,6 +417,9 @@ a:hover { color: var(--or-vif); }
 /* Photo d'un soin, en tête de sa fiche */
 .fiche-photo { margin: 0 0 1rem; }
 .fiche-photo img { display: block; width: 100%; height: auto; max-height: 22rem; object-fit: cover; border-radius: 6px; }
+/* Photos en hauteur : on choisit la partie visible quand la fiche les recadre */
+.fiche-photo.cadre-haut img { object-position: 50% 35%; }
+.fiche-photo.cadre-bas img { object-position: 50% 100%; }
 .fiche-bienfaits { margin: 0; padding: 0; list-style: none; }
 .fiche-bienfaits li { position: relative; padding: 0.3rem 0 0.3rem 1.5rem; }
 .fiche-bienfaits li::before { content: "✦"; position: absolute; left: 0; top: 0.3rem; color: var(--or-vif); font-size: 0.85rem; }

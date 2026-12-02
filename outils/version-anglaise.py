@@ -12,7 +12,8 @@ RACINE = Path(__file__).resolve().parent.parent
 CID = "https://maps.google.com/?cid=7879985521520299105"
 
 SOINS = [
-    dict(cle="huiles", nom="Warm organic essential oil massage", lignes=[("30&nbsp;min", "€40"), ("60&nbsp;min", "€70"), ("Pack of 5&nbsp;×&nbsp;60&nbsp;min", "€300")],
+    dict(cle="huiles", nom="Warm organic essential oil massage", photo=("huiles-mains", 640, 840, 1179, "The practitioner’s hands massaging a client’s back", "bas"),
+         lignes=[("30&nbsp;min", "€40"), ("60&nbsp;min", "€70"), ("Pack of 5&nbsp;×&nbsp;60&nbsp;min", "€300")],
          histoire="Scented oils have accompanied massage since Antiquity, from Egypt to Greece. The word “aromatherapy” was coined in France in the 1930s by the chemist René-Maurice Gattefossé. Here, the organic oils are warmed before the treatment: their warmth envelops the whole body.",
          bienfaits=["Helps release everyday tension", "A warmth that relaxes deeply", "Nourished, delicately scented skin", "A draining effect"],
          apres_bienfaits_html=[
@@ -53,6 +54,7 @@ SOINS = [
          bienfaits=["Targets the tensest areas", "Helps loosen the neck and shoulders", "A feeling of lightness as you leave"],
          note="This treatment does not replace medical care."),
     dict(cle="recuperation", nom="Sports recovery massage", detail="after exercise",
+         photo=("recuperation-etirement", 640, 837, 1179, "Stretching the leg of a client lying down during the massage", "haut"),
          lignes=[("60&nbsp;min", "€70"), ("Pack of 5&nbsp;×&nbsp;60&nbsp;min", "€300")],
          titre="How it works",
          histoire_html=[
@@ -86,6 +88,7 @@ SOINS = [
          ],
          bienfaits=["A moment of gentleness, just for them", "Settle, breathe and be carried along", "Feel safe enough to simply be"]),
     dict(cle="monde", nom="Massages of the world", detail="Intuitive, energy-based treatment", lignes=[("60&nbsp;min", "€80")],
+         photo=("monde-cabine", 640, 850, 1080, "A client being massaged in the Sérénita treatment room, in front of the windows open onto the sea"),
          histoire="Hawaiian lomi-lomi, Indian abhyanga, Swedish massage: every continent has its own way of touch. This intuitive, energy-based treatment draws on them and adapts to what your body expresses that day.",
          bienfaits=["A journey for the senses, without leaving Gruissan", "A treatment tuned to how you feel that day", "Deep relaxation of body and mind"]),
     dict(cle="quatre_mains", nom="Sérénita four-hand massage", detail="with Sandy and Sandra", photo=("quatre-mains", 640, 628, 1088, "Sandy and Sandra massaging a client together, with four hands"),
@@ -125,9 +128,9 @@ SOINS = [
 FICHE_SIZES = "(min-width: 640px) 32rem, 92vw"
 
 
-def photo_html(nom, w1, h1, w2, alt):
+def photo_html(nom, w1, h1, w2, alt, cadre=None):
     return [
-        '              <figure class="fiche-photo">',
+        '              <figure class="fiche-photo%s">' % (" cadre-" + cadre if cadre else ""),
         '                <picture>',
         '                  <source type="image/webp" srcset="img/%s-%d.webp %dw, img/%s-%d.webp %dw" sizes="%s">' % (nom, w1, w1, nom, w2, w2, FICHE_SIZES),
         '                  <img src="img/%s-%d.jpg" srcset="img/%s-%d.jpg %dw, img/%s-%d.jpg %dw" sizes="%s"' % (nom, w1, nom, w1, w1, nom, w2, w2, FICHE_SIZES),
