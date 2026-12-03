@@ -55,7 +55,7 @@
     dos: ["Massage de 40 minutes", "Dos et cervicales"],
     recuperation: ["Massage d’une heure", "Récupération sportive"],
     prenatal: ["Massage d’une heure", "Prénatal et postnatal"],
-    monde: ["Massage d’une heure", "Massage du monde"],
+    monde: ["Massage de 75 minutes", "Massage du monde"],
     quatre_mains: ["Massage de 45 minutes", "À quatre mains"],
     duo: ["Massage en duo d’une heure", null],
     ventouses: ["Soin de 45 minutes", "Ventouses"],

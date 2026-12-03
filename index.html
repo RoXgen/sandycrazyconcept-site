@@ -19,6 +19,28 @@
       if (sombre.addEventListener) { sombre.addEventListener("change", appliquer); }
     })();
   </script>
+  <script>
+    /* Un raccourci d'écran d'accueil ou un favori enregistré avec #tarifs ouvrait la page sur la carte.
+       Ouverture directe (sans page d'origine) : on arrive en haut. Les liens du menu ne laissent plus de #… dans l'adresse. */
+    (function () {
+      if (!window.history || !history.replaceState) { return; }
+      function sansAncre() { history.replaceState(null, "", location.pathname + location.search); }
+      function enHaut() {
+        try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+      }
+      var entree = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+      if (location.hash) {
+        if (!document.referrer && (!entree || entree.type === "navigate")) {
+          sansAncre();
+          document.addEventListener("DOMContentLoaded", enHaut);
+          window.addEventListener("load", enHaut);
+        } else {
+          window.addEventListener("load", sansAncre);
+        }
+      }
+      window.addEventListener("hashchange", function () { if (location.hash) { sansAncre(); } });
+    })();
+  </script>
   <link rel="canonical" href="https://sandycrazyconcept.fr/">
   <link rel="alternate" hreflang="fr" href="https://sandycrazyconcept.fr/">
   <link rel="alternate" hreflang="en" href="https://sandycrazyconcept.fr/en/">
@@ -33,7 +55,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,11 +90,11 @@
       </a>
       <nav class="menu" aria-label="Menu principal">
         <ul>
+          <li><a href="#lieu">Le lieu</a></li>
           <li><a href="#tarifs">Soins et tarifs</a></li>
           <li><a href="#offrir">Bons cadeaux</a></li>
           <li><a href="#equipe">Sandy &amp; Sandra</a></li>
           <li><a href="#sport">Sport</a></li>
-          <li><a href="#lieu">Le lieu</a></li>
           <li><a href="#questions">Questions</a></li>
         </ul>
       </nav>
@@ -118,6 +140,36 @@
         </ul>
         <p class="lieu-court">7 jours sur 7, au Sunrise Beach Hôtel, plage des Chalets</p>
         <p class="avis-google"><a href="https://maps.google.com/?cid=7879985521520299105" target="_blank" rel="noopener"><span class="etoiles" aria-hidden="true">★★★★★</span> <span class="avis-texte">5/5 sur Google, 26&nbsp;avis</span><span class="visuellement-cache"> (ouvre Google Maps)</span></a></p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="lieu" aria-labelledby="titre-lieu">
+      <div class="conteneur paire inversee">
+        <div class="photo">
+          <picture>
+            <source type="image/webp" srcset="img/cabine-lieu-600.webp 600w, img/cabine-lieu-1200.webp 1200w" sizes="(min-width: 860px) 28rem, 100vw">
+            <img src="img/cabine-lieu-600.jpg" srcset="img/cabine-lieu-600.jpg 600w, img/cabine-lieu-1200.jpg 1200w" sizes="(min-width: 860px) 28rem, 100vw"
+                 width="600" height="447" loading="lazy" alt="L’espace soins Sérénita : la table de massage face aux fenêtres ouvertes sur la mer">
+          </picture>
+        </div>
+        <div>
+          <h2 id="titre-lieu">Le lieu</h2>
+          <figure class="citation citation-haut">
+            <blockquote><p>«&#8239;Entre ciel et terre face à la mer, bercé par l’énergie de la Méditerranée.&#8239;»</p></blockquote>
+          </figure>
+          <p class="texte-lieu">Notre espace soins se trouve à l’intérieur du Sunrise Beach Hôtel, face à la plage des Chalets.</p>
+          <address class="adresse">
+            <strong>Sunrise Beach Hôtel</strong><br>
+            1 avenue des Courlis<br>
+            11430 Gruissan
+          </address>
+          <div class="actions">
+            <a class="bouton" href="https://maps.google.com/?cid=7879985521520299105" target="_blank" rel="noopener">Itinéraire</a>
+            <a class="hotel-logo" href="https://www.hotelsunrise-gruissan.com" target="_blank" rel="noopener">
+              <img src="img/sunrise-beach-hotel-473.jpg" width="473" height="300" loading="lazy" alt="Sunrise Beach Hôtel – ouvrir le site de l’hôtel">
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -205,7 +257,7 @@
           <li class="soin">
             <h3><button class="soin-bouton" type="button" data-fiche="monde" aria-haspopup="dialog"><span class="soin-nom">Massages du monde</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
             <p class="detail">Soin intuitif et énergétique</p>
-            <p class="ligne"><span>60&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">80&nbsp;€</span></p>
+            <p class="ligne"><span>75&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">90&nbsp;€</span></p>
             <div class="fiche" id="fiche-monde">
               <figure class="fiche-photo">
                 <picture>
@@ -289,8 +341,8 @@
           </li>
           <li class="soin">
             <h3><button class="soin-bouton" type="button" data-fiche="recuperation" aria-haspopup="dialog"><span class="soin-nom">Massage récupération sportive</span><span class="soin-plus" aria-hidden="true"></span></button></h3>
-            <p class="detail">après l’effort</p>
-            <p class="ligne"><span>60&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">70&nbsp;€</span></p>
+            <p class="detail">après l’effort, mix possible avec les ventouses</p>
+            <p class="ligne"><span>60&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">80&nbsp;€</span></p>
             <p class="ligne"><span>Carte 5&nbsp;×&nbsp;60&nbsp;min</span><span class="points" aria-hidden="true"></span><span class="prix">300&nbsp;€</span></p>
             <div class="fiche" id="fiche-recuperation">
               <figure class="fiche-photo cadre-haut">
@@ -308,6 +360,8 @@
                 <li>Baume chauffant à la cire d’abeille et aux huiles essentielles de camphre, menthe poivrée, girofle et gaulthérie&nbsp;;</li>
                 <li>Argile verte et blanche bio, aux huiles essentielles de camphre, menthe poivrée, girofle et gaulthérie.</li>
               </ul>
+              <h4>En mix avec les ventouses</h4>
+              <p>Sur demande, nous associons le massage aux ventouses&nbsp;: posées sur les zones les plus tendues (dos, cuisses, mollets), elles créent une douce aspiration qui accentue la sensation de relâchement, puis pressions, pétrissages et étirements prennent le relais. Précisez-le à la réservation.</p>
               <h4>Ses bienfaits</h4>
               <ul class="fiche-bienfaits">
                 <li>Des muscles relâchés après l’effort</li>
@@ -315,10 +369,10 @@
                 <li>Un corps prêt pour la séance suivante</li>
               </ul>
               <h4>Abonnement</h4>
-              <p>La carte de 5&nbsp;massages d’une heure&nbsp;: 300&nbsp;€ au lieu de 350&nbsp;€, soit 1&nbsp;€ la minute. Appelez Sandy ou Sandra.</p>
+              <p>La carte de 5&nbsp;massages d’une heure&nbsp;: 300&nbsp;€ au lieu de 400&nbsp;€, soit 1&nbsp;€ la minute. Appelez Sandy ou Sandra.</p>
               <h4>Pour vos événements</h4>
               <p>Club, salle de sport, course ou tournoi&nbsp;: nous venons masser vos sportifs sur place, en salle ou sur la plage.</p>
-              <p class="fiche-note">Ce soin ne remplace pas un suivi médical. En cas de blessure, demandez d’abord l’avis d’un professionnel de santé. Huiles essentielles déconseillées pendant la grossesse et l’allaitement, aux enfants, en cas d’épilepsie, d’asthme, d’allergie à l’aspirine ou de traitement anticoagulant&nbsp;: prévenez-nous, nous adaptons le soin.</p>
+              <p class="fiche-note">Ce soin ne remplace pas un suivi médical. En cas de blessure, demandez d’abord l’avis d’un professionnel de santé. Huiles essentielles déconseillées pendant la grossesse et l’allaitement, aux enfants, en cas d’épilepsie, d’asthme, d’allergie à l’aspirine ou de traitement anticoagulant&nbsp;: prévenez-nous, nous adaptons le soin. Les ventouses peuvent laisser des marques rondes pendant quelques jours.</p>
             </div>
           </li>
           <li class="soin">
@@ -335,6 +389,7 @@
               </figure>
               <h4>Son histoire</h4>
               <p>Les ventouses comptent parmi les plus anciennes pratiques connues&nbsp;: on en trouve la trace dans l’Égypte ancienne et dans la Chine antique, où l’on utilisait des cornes d’animaux, puis des bambous. Posées sur la peau, elles créent une légère aspiration.</p>
+              <p>Les ventouses se combinent aussi avec le massage récupération sportive.</p>
               <h4>Ses bienfaits</h4>
               <ul class="fiche-bienfaits">
                 <li>Une sensation de relâchement des zones tendues</li>
@@ -521,7 +576,7 @@
               <select id="bon-soin">
                 <option value="huiles-30">Massage aux huiles essentielles chaudes bio — 30 min</option>
                 <option value="huiles-60">Massage aux huiles essentielles chaudes bio — 60 min</option>
-                <option value="monde">Massages du monde — 60 min</option>
+                <option value="monde">Massages du monde — 75 min</option>
                 <option value="duo" selected>Duo Sérénita — 60 min</option>
                 <option value="quatre_mains">Sérénita 4 mains — 45 min</option>
                 <option value="dos">Massage du dos et cervicales — 40 min</option>
@@ -652,7 +707,33 @@
 
     <section class="section sport" id="sport" aria-labelledby="titre-sport">
       <div class="conteneur">
-        <h2 id="titre-sport">Sérénita Sport</h2>
+        <h2 id="titre-sport">Sun Mouv’ Sérénita Sport</h2>
+        <p class="chapo">L’hiver au Sunrise&nbsp;: des séances de sport ludiques et adaptées à tous les publics.</p>
+        <div class="sunmouv">
+          <div class="sunmouv-logos">
+            <img src="img/logo-sunrise.png" width="469" height="293" loading="lazy" alt="Sunrise Beach Hôtel">
+            <img src="img/logo-serenita-or.png" width="640" height="394" loading="lazy" alt="Sérénita Gruissan">
+          </div>
+          <ul class="sunmouv-infos">
+            <li><strong>Mardi, jeudi et samedi</strong> matin</li>
+            <li><strong>Fitness et Pilates</strong>, avec des coachs diplômés d’État</li>
+            <li><strong>Renseignements&nbsp;:</strong> Valérie, <a href="tel:+33608002254">06&nbsp;08&nbsp;00&nbsp;22&nbsp;54</a></li>
+          </ul>
+        </div>
+        <div class="sunmouv-photos">
+          <picture>
+            <source type="image/webp" srcset="img/sunmouv-terrasse-600.webp 600w, img/sunmouv-terrasse-1178.webp 1178w" sizes="(min-width: 760px) 31rem, 92vw">
+            <img src="img/sunmouv-terrasse-600.jpg" srcset="img/sunmouv-terrasse-600.jpg 600w, img/sunmouv-terrasse-1178.jpg 1178w" sizes="(min-width: 760px) 31rem, 92vw"
+                 width="600" height="321" loading="lazy" alt="Séance Sun Mouv’ sur la terrasse du Sunrise : mini-trampoline, ballon, élastique et gainage au soleil">
+          </picture>
+          <picture>
+            <source type="image/webp" srcset="img/sunmouv-terrasse-nb-600.webp 600w, img/sunmouv-terrasse-nb-829.webp 829w" sizes="(min-width: 760px) 31rem, 92vw">
+            <img src="img/sunmouv-terrasse-nb-600.jpg" srcset="img/sunmouv-terrasse-nb-600.jpg 600w, img/sunmouv-terrasse-nb-829.jpg 829w" sizes="(min-width: 760px) 31rem, 92vw"
+                 width="600" height="318" loading="lazy" alt="Séance Sun Mouv’ sur la terrasse du Sunrise : gainage sur ballon, saut, mini-trampolines et tapis au sol">
+          </picture>
+        </div>
+        <a class="bouton bouton-plein" href="tel:+33608002254">Appeler Valérie</a>
+        <h3 class="sport-suite">Coaching et événements</h3>
         <p class="chapo">Sérénita, c’est aussi des séances de coaching personnalisées ou collectives, avec du matériel et des exercices adaptés.</p>
         <div class="sport-photos">
           <picture>
@@ -709,37 +790,7 @@
       </div>
     </section>
 
-    <section class="section" id="lieu" aria-labelledby="titre-lieu">
-      <div class="conteneur paire inversee">
-        <div class="photo">
-          <picture>
-            <source type="image/webp" srcset="img/cabine-lieu-600.webp 600w, img/cabine-lieu-1200.webp 1200w" sizes="(min-width: 860px) 28rem, 100vw">
-            <img src="img/cabine-lieu-600.jpg" srcset="img/cabine-lieu-600.jpg 600w, img/cabine-lieu-1200.jpg 1200w" sizes="(min-width: 860px) 28rem, 100vw"
-                 width="600" height="447" loading="lazy" alt="L’espace soins Sérénita : la table de massage face aux fenêtres ouvertes sur la mer">
-          </picture>
-        </div>
-        <div>
-          <h2 id="titre-lieu">Le lieu</h2>
-          <figure class="citation citation-haut">
-            <blockquote><p>«&#8239;Entre ciel et terre face à la mer, bercé par l’énergie de la Méditerranée.&#8239;»</p></blockquote>
-          </figure>
-          <p class="texte-lieu">Notre espace soins se trouve à l’intérieur du Sunrise Beach Hôtel, face à la plage des Chalets.</p>
-          <address class="adresse">
-            <strong>Sunrise Beach Hôtel</strong><br>
-            1 avenue des Courlis<br>
-            11430 Gruissan
-          </address>
-          <div class="actions">
-            <a class="bouton" href="https://maps.google.com/?cid=7879985521520299105" target="_blank" rel="noopener">Itinéraire</a>
-            <a class="hotel-logo" href="https://www.hotelsunrise-gruissan.com" target="_blank" rel="noopener">
-              <img src="img/sunrise-beach-hotel-473.jpg" width="473" height="300" loading="lazy" alt="Sunrise Beach Hôtel – ouvrir le site de l’hôtel">
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt questions" id="questions" aria-labelledby="titre-questions">
+    <section class="section questions" id="questions" aria-labelledby="titre-questions">
       <div class="conteneur conteneur-etroit">
         <h2 id="titre-questions">Questions fréquentes</h2>
         <div class="faq">
@@ -777,7 +828,7 @@
           </details>
           <details>
             <summary>Existe-t-il un abonnement&nbsp;?</summary>
-            <p>Oui, pour le massage aux huiles essentielles chaudes et le massage récupération sportive&nbsp;: la carte de 5&nbsp;massages d’une heure coûte 300&nbsp;€ au lieu de 350&nbsp;€, soit 1&nbsp;€ la minute. Appelez Sandy ou Sandra.</p>
+            <p>Oui, pour le massage aux huiles essentielles chaudes et le massage récupération sportive&nbsp;: la carte de 5&nbsp;massages d’une heure coûte 300&nbsp;€, soit 1&nbsp;€ la minute (au lieu de 350&nbsp;€ pour les huiles chaudes et de 400&nbsp;€ pour la récupération sportive). Appelez Sandy ou Sandra.</p>
           </details>
           <details>
             <summary>Ces soins sont-ils médicaux&nbsp;?</summary>
@@ -787,7 +838,7 @@
       </div>
     </section>
 
-    <section class="section contact" id="contact" aria-labelledby="titre-contact">
+    <section class="section section-alt contact" id="contact" aria-labelledby="titre-contact">
       <div class="conteneur">
         <h2 id="titre-contact">Prendre rendez-vous</h2>
         <p class="chapo">Sur rendez-vous, 7&nbsp;jours sur&nbsp;7. Appelez Sandy ou Sandra.</p>
@@ -818,6 +869,6 @@
     <a href="tel:+33646586847">Appeler Sandra</a>
   </nav>
   <script src="js/soins.js?v=4" defer></script>
-  <script src="js/bon.js?v=6" defer></script>
+  <script src="js/bon.js?v=7" defer></script>
 </body>
 </html>
