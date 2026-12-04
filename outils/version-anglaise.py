@@ -145,8 +145,8 @@ def photo_html(nom, w1, h1, w2, alt, cadre=None):
 
 def soin_html(soin):
     out = ['          <li class="soin"%s>' % (' data-appel="%s"' % soin["appel"] if soin.get("appel") else ""),
-           '            <h3><button class="soin-bouton" type="button" data-fiche="%s" aria-haspopup="dialog">'
-           '<span class="soin-nom">%s</span><span class="soin-plus" aria-hidden="true"></span></button></h3>' % (soin["cle"], soin["nom"])]
+           '            <h4><button class="soin-bouton" type="button" data-fiche="%s" aria-haspopup="dialog">'
+           '<span class="soin-nom">%s</span><span class="soin-plus" aria-hidden="true"></span></button></h4>' % (soin["cle"], soin["nom"])]
     if soin.get("detail"):
         out.append('            <p class="detail">%s</p>' % soin["detail"])
     for duree, prix in soin["lignes"]:
@@ -237,6 +237,24 @@ PAIRES = [
     (">Des soins pour tous</h2>", ">Treatments for everyone</h2>"),
     ('alt="Une main tient doucement celle d’une personne âgée"', 'alt="A hand gently holding an older person’s hand"'),
     ('<li><a href="#sport">Sport</a></li>', '<li><a href="#sport">Sport</a></li>'),
+    ('<h3 class="carte-categorie">Détente</h3>', '<h3 class="carte-categorie">Relaxation</h3>'),
+    ('<h3 class="carte-categorie">Duo et quatre mains</h3>', '<h3 class="carte-categorie">Duo and four hands</h3>'),
+    ('<h3 class="carte-categorie">Soins ciblés</h3>', '<h3 class="carte-categorie">Targeted treatments</h3>'),
+    ('<h3 class="carte-categorie">Maman et enfant</h3>', '<h3 class="carte-categorie">Mother and child</h3>'),
+    ('<h3 class="carte-categorie">Soins express</h3>', '<h3 class="carte-categorie">Express treatments</h3>'),
+    ('<h3 class="carte-categorie">Soin signature</h3>', '<h3 class="carte-categorie">Signature treatment</h3>'),
+    ('<p class="carte-accroche">Tout le corps, pour se détendre.</p>', '<p class="carte-accroche">The whole body, to unwind.</p>'),
+    ('<p class="carte-accroche">À deux côte à côte, ou deux accompagnantes pour vous.</p>', '<p class="carte-accroche">Side by side for two, or two practitioners just for you.</p>'),
+    ('<p class="carte-accroche">Le dos, les muscles, la récupération après l’effort.</p>', '<p class="carte-accroche">Back, muscles and recovery after exercise.</p>'),
+    ('<p class="carte-accroche">Pendant la grossesse, après la naissance, et pour les enfants.</p>', '<p class="carte-accroche">During pregnancy, after birth, and for children.</p>'),
+    ('<p class="carte-accroche">20&nbsp;minutes, pour une vraie pause.</p>', '<p class="carte-accroche">20&nbsp;minutes for a real break.</p>'),
+    ('<p class="carte-accroche">Notre soin le plus complet.</p>', '<p class="carte-accroche">Our most complete treatment.</p>'),
+    ('<optgroup label="Détente">', '<optgroup label="Relaxation">'),
+    ('<optgroup label="Duo et quatre mains">', '<optgroup label="Duo and four hands">'),
+    ('<optgroup label="Soins ciblés">', '<optgroup label="Targeted treatments">'),
+    ('<optgroup label="Maman et enfant">', '<optgroup label="Mother and child">'),
+    ('<optgroup label="Soins express">', '<optgroup label="Express treatments">'),
+    ('<optgroup label="Soin signature">', '<optgroup label="Signature treatment">'),
     ('>Sun Mouv’ Sérénita Sport</h2>', '>Sun Mouv’ Sérénita Sport</h2>'),
     ("L’hiver au Sunrise&nbsp;: des séances de sport ludiques et adaptées à tous les publics.", "Winter at the Sunrise: fun workouts suited to everyone."),
     ("<li><strong>Mardi, jeudi et samedi</strong> matin</li>", "<li><strong>Tuesday, Thursday and Saturday</strong> mornings</li>"),
@@ -408,15 +426,27 @@ def main():
     fr = (RACINE / "index.html").read_text(encoding="utf-8")
     en = fr
 
-    # Carte des soins, dans l'ordre de la carte française
-    a = en.index('<ul class="soins">\n')
-    b = en.index('        </ul>\n        <p class="rappel">', a)
-    ordre = re.findall(r'data-fiche="([^"]+)"', en[a:b])
+    # Carte des soins, rangée par catégories comme la carte française (une liste par catégorie)
+    debut = en.index('<div class="carte">')
+    fin = en.index('        <p class="rappel">', debut)
+    ordre = re.findall(r'data-fiche="([^"]+)"', en[debut:fin])
     par_cle = {s["cle"]: s for s in SOINS}
     if sorted(ordre) != sorted(par_cle):
         print("Soins différents entre la carte française et SOINS :", sorted(set(ordre) ^ set(par_cle)))
         sys.exit(1)
-    en = en[:a] + '<ul class="soins">\n' + "".join(soin_html(par_cle[c]) for c in ordre) + en[b:]
+    pos = debut
+    while True:
+        # début de ligne exact (8 espaces) : les listes des fiches, plus indentées, ne doivent pas compter
+        a = en.find('\n        <ul class="soins">\n', pos, fin)
+        if a < 0:
+            break
+        a += len('\n        <ul class="soins">\n')
+        b = en.index('\n        </ul>\n', a) + 1
+        cles = re.findall(r'data-fiche="([^"]+)"', en[a:b])
+        neuf = "".join(soin_html(par_cle[c]) for c in cles)
+        en = en[:a] + neuf + en[b:]
+        fin += len(neuf) - (b - a)
+        pos = a + len(neuf)
 
     # Questions fréquentes
     a = en.index('<div class="faq">\n')

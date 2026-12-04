@@ -299,7 +299,7 @@ a:hover { color: var(--or-vif); }
 .palme-droite { right: 0.6rem; transform: scaleX(-1); }
 .soins { margin: 0; padding: 0; list-style: none; text-align: center; }
 .soins li { padding: 0.85rem 0; }
-.soins h3 {
+.soins h4 {
   margin: 0;
   font-family: "Alegreya Sans", "Gill Sans", sans-serif;
   font-weight: 700;
@@ -325,6 +325,18 @@ a:hover { color: var(--or-vif); }
 }
 .ligne .prix { font-weight: 700; }
 .ligne-seule { justify-content: center; }
+/* Carte rangée par catégories (04/12) : titre doré entre deux filets, une phrase pour comprendre */
+.carte-categorie { display: flex; align-items: center; gap: 0.8rem; margin: 2.4rem 0 0.15rem; font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: clamp(1.15rem, 4.8vw, 1.5rem); line-height: 1.2; letter-spacing: 0.02em; color: var(--or-vif); text-align: center; text-wrap: balance; }
+.carte-categorie::before, .carte-categorie::after { content: ""; flex: 1 1 1rem; min-width: 1rem; height: 1px; background: linear-gradient(90deg, transparent, var(--or-patine)); }
+.carte-categorie::after { background: linear-gradient(90deg, var(--or-patine), transparent); }
+.soins-aide + .carte-categorie { margin-top: 1.4rem; }
+.carte-accroche { margin: 0 0 0.2rem; text-align: center; font-style: italic; font-size: 0.98rem; line-height: 1.4; color: var(--sable-doux); text-wrap: balance; }
+/* Téléphone : la carte est étroite, le titre passe au-dessus d'un petit filet au lieu d'être pris entre deux */
+@media (max-width: 699px) {
+  .carte-categorie { display: block; }
+  .carte-categorie::before { display: none; }
+  .carte-categorie::after { content: ""; display: block; width: 2.5rem; height: 1px; margin: 0.45rem auto 0; background: var(--or-patine); }
+}
 .soins-aide { margin: 0 -3.4rem 0.75rem; text-align: center; color: var(--sable-doux); font-size: clamp(0.75rem, 3.3vw, 1rem); text-wrap: balance; }
 /* Même signe que les soins de la carte : le + doré (demande de Sandy, 30/11) */
 .soins-aide .soin-plus { display: inline-block; width: 1.15em; height: 1.15em; margin-right: 0.3em; vertical-align: -0.22em; color: var(--or-patine); }
@@ -895,7 +907,7 @@ body.avec-barre { padding-bottom: 4.75rem; }
   }
   .palme-gauche { left: 1.5rem; }
   .palme-droite { right: 1.5rem; }
-  .soins h3 { font-size: 1.3rem; }
+  .soins h4 { font-size: 1.3rem; }
 }
 
 @media (max-width: 599px) {
