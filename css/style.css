@@ -624,7 +624,7 @@ a:hover { color: var(--or-vif); }
   top: 85.3%;
   margin: 0;
   font-family: "Sacramento", "Great Vibes", cursive;
-  font-size: calc(2.9cqw * var(--ajuste, 1));
+  font-size: calc(3.6cqw * var(--ajuste, 1)); /* plus gros (demande de Sandy, 14/12) : bon.js le réduit s'il ne tient pas */
   line-height: 1;
   text-align: center;
   text-wrap: balance;

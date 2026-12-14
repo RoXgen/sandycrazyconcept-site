@@ -124,6 +124,10 @@ SOINS = [
          ],
          bienfaits=["The physical body untied, the energy body renewed and the emotional body freed", "Rise above and embrace your family history with humility",
                     "Let go of what does not belong to you", "Discover your story through your first name", "Know your life’s mission", "A time of sharing, a unique experience"],
+         apres_bienfaits_html=[
+             "<h4>How a session unfolds</h4>",
+             "<p>Before working with the body, words need to be set free, creating a space for release and deconstruction. A playful, deep and interactive time to put into words what holds you back or drives you, and to regain clarity.</p>",
+         ],
          note="This treatment does not replace medical care."),
 ]
 

@@ -59,7 +59,7 @@
     quatre_mains: ["Massage de 45 minutes", "À quatre mains"],
     duo: ["Massage en duo d’une heure", null],
     ventouses: ["Soin de 45 minutes", "Ventouses"],
-    skin_soul: ["Soin de 2 h 30 à 3 heures", "Skin & Soul"],
+    skin_soul: ["Massage soin signature", "Skin & Soul"], // sans durée sur le bon (demande de Sandy, 14/12)
     enfant: ["Massage enfant de 40 minutes", "Signature Sandra"]
   };
   var STYLES = { monde: "Massage du monde", huiles: "Huiles essentielles chaudes bio" };
@@ -74,14 +74,17 @@
     }
   }
 
-  // Le message tient sur deux lignes au plus : on réduit la taille jusqu'à ce qu'il rentre.
+  // Le message (écrit plus gros depuis le 14/12) tient sur deux lignes au plus et ne descend jamais
+  // sur les numéros du bas : on réduit la taille jusqu'à ce qu'il rentre.
   function ajusterMessage() {
     if (!message) { return; }
     var facteur = 1;
     message.style.setProperty("--ajuste", "1");
     var taille = parseFloat(getComputedStyle(message).fontSize) || 1;
-    while (facteur > 0.55 && message.scrollHeight > taille * facteur * 2 + 2) {
-      facteur -= 0.05;
+    // hauteur des lignes (offsetHeight) : les jambages de l'écriture peuvent dépasser un peu, comme avant
+    var place = tel ? tel.offsetTop - message.offsetTop - 1 : Infinity;
+    while (facteur > 0.55 && (message.offsetHeight > taille * facteur * 2 + 2 || message.offsetHeight > place)) {
+      facteur -= 0.02;
       message.style.setProperty("--ajuste", String(facteur));
     }
   }
