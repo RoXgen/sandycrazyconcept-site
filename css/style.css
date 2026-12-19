@@ -851,6 +851,25 @@ body.avec-barre { padding-bottom: 4.75rem; }
 .page-texte h1 { font-size: clamp(2rem, 3vw + 1rem, 2.5rem); margin: 0 0 1.5rem; }
 .page-texte h2 { font-size: 1.5rem; margin: 2.25rem 0 0.5rem; }
 .page-texte p { margin: 0 0 0.75rem; }
+.page-texte h3 { font-size: 1.15rem; margin: 1.5rem 0 0.4rem; }
+.page-texte section { margin-top: 0.5rem; }
+.page-texte .maj, .page-texte .version { color: var(--sable-doux); font-style: italic; }
+.page-texte .version { font-size: 1.05rem; color: var(--or-patine); }
+.liste-legale { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+.liste-legale li { margin: 0.3rem 0; }
+.sommaire { margin: 1.5rem 0 2rem; padding: 1rem 1.25rem; border: 1px solid var(--filet); border-radius: 0.5rem; }
+.sommaire h2 { margin-top: 0; font-size: 1.25rem; }
+.sommaire ol { margin: 0; padding-left: 1.5rem; columns: 2 16rem; column-gap: 2rem; }
+.sommaire li { margin: 0.2rem 0; break-inside: avoid; }
+.formulaire-type { padding: 1rem 1.25rem; border: 1px dashed var(--or-patine); border-radius: 0.5rem; }
+/* Informations à fournir par l'éditrice avant publication (voir docs/a-valider.md) */
+.a-completer { background: rgba(241, 208, 81, 0.18); outline: 1px dashed var(--or-vif); padding: 0 0.2em; border-radius: 3px; }
+.liens-legaux a { white-space: nowrap; }
+/* Bon cadeau : acceptation des conditions générales avant la commande par SMS */
+.bon-choix .bon-accepte { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.9rem 0 0; font-family: "Alegreya Sans", sans-serif; color: var(--sable); font-size: 0.95rem; line-height: 1.4; }
+.bon-choix .bon-accepte input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0; accent-color: var(--or-patine); }
+.bon-commande .bouton[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.bon-commande .bon-aide-accepte { color: var(--or-vif); }
 
 /* ---------- Écrans moyens et grands ---------- */
 
