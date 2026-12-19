@@ -4,7 +4,9 @@
    (Noël proposé d'office du 15 novembre au 25 décembre, Saint-Valentin du 20 janvier au 14 février) ;
    le message de la personne qui offre s'écrit sur l'aperçu ; le bon porte le numéro de la seule
    accompagnante choisie (Sandy et Sandra encaissent chacune pour leur compte), imposée pour les soins
-   signature. « Commander » ouvre un SMS prérempli vers elle (soin, occasion, message, e-mail du client).
+   signature. « Commander » ouvre un SMS prérempli vers elle (soin, occasion, message, e-mail du client),
+   une fois cochée la case d'acceptation des conditions générales : le SMS indique la version acceptée
+   (sa date d'envoi fait foi de la date d'acceptation ; rien n'est enregistré sur le site).
    Sans JavaScript, la carte montre le duo « Massage du monde », toutes occasions, avec le numéro de Sandy.
    Aucun cookie, aucun appel externe : rien n'est envoyé ni enregistré par le site. */
 (function () {
@@ -36,6 +38,11 @@
   var commander = document.getElementById("bon-commander");
   var aideCommande = choix.querySelector(".bon-aide-commande");
   var tel = carte.querySelector(".bon-tel");
+  var accepte = document.getElementById("bon-accepte");
+  var aideAccepte = document.getElementById("bon-aide-accepte");
+
+  // Version des conditions générales acceptée en commandant : à changer avec celle de conditions-generales.html.
+  var VERSION_CG = "1.0 du 19/12/2026";
 
   // Chacune à son compte : le bon porte le numéro de celle qui le vend.
   var ACCOMPAGNANTES = {
@@ -181,6 +188,9 @@
     if (occasionTexte) { lignes.push((anglais ? "- Occasion: " : "- Occasion : ") + occasionTexte); }
     if (mot) { lignes.push((anglais ? "- Message on the voucher: “" : "- Message sur le bon : « ") + mot + (anglais ? "”" : " »")); }
     if (email) { lignes.push((anglais ? "- My e-mail to receive the voucher: " : "- Mon e-mail pour recevoir le bon : ") + email); }
+    lignes.push(anglais
+      ? "I accept the Sérénita general terms and conditions, version " + VERSION_CG + " (gift voucher valid for 1 year)."
+      : "J’accepte les conditions générales de Sérénita, version " + VERSION_CG + " (bon valable 1 an).");
     lignes.push(anglais ? "How can I pay (cash, cheque or Wero)? Thank you!" : "Comment puis-je régler (espèces, chèque ou Wero) ? Merci !");
     return lignes.join("\n");
   }
@@ -191,7 +201,17 @@
     if (tel) { tel.textContent = "Rendez-vous\u00a0: " + a.nom + " " + a.affiche; }
     if (commander) {
       commander.textContent = anglais ? "Order from " + a.nom + " by text message" : "Commander à " + a.nom + " par SMS";
-      commander.href = "sms:" + a.tel + "?&body=" + encodeURIComponent(texteSms(a));
+      var sms = "sms:" + a.tel + "?&body=" + encodeURIComponent(texteSms(a));
+      // Tant que la case n'est pas cochée, le bouton n'ouvre pas le SMS.
+      if (!accepte || accepte.checked) {
+        commander.href = sms;
+        commander.removeAttribute("aria-disabled");
+      } else {
+        commander.removeAttribute("href");
+        commander.setAttribute("aria-disabled", "true");
+        commander.setAttribute("role", "link");
+        commander.setAttribute("tabindex", "0");
+      }
     }
     if (aideCommande) {
       aideCommande.textContent = anglais
@@ -224,6 +244,23 @@
   style.addEventListener("change", changer);
   if (champMessage) { champMessage.addEventListener("input", function () { ecrireMessage(); accompagnante(); }); }
   if (champEmail) { champEmail.addEventListener("input", accompagnante); }
+  if (accepte) {
+    accepte.addEventListener("change", function () {
+      if (accepte.checked && aideAccepte) { aideAccepte.hidden = true; }
+      accompagnante();
+    });
+  }
+  if (commander) {
+    var refuser = function (e) {
+      if (accepte && !accepte.checked) {
+        e.preventDefault();
+        if (aideAccepte) { aideAccepte.hidden = false; }
+        accepte.focus();
+      }
+    };
+    commander.addEventListener("click", refuser);
+    commander.addEventListener("keydown", function (e) { if (e.key === "Enter") { refuser(e); } });
+  }
   for (var k = 0; k < choixAccompagnante.length; k++) {
     choixAccompagnante[k].addEventListener("change", function () { annoncer(); accompagnante(); });
   }

@@ -55,7 +55,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=23">
+  <link rel="stylesheet" href="../css/style.css?v=24">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -649,6 +649,8 @@
             <div class="bon-commande">
               <label for="bon-email">Your e-mail to receive the voucher <span class="facultatif">(optional)</span></label>
               <input id="bon-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+              <label class="bon-accepte"><input id="bon-accepte" type="checkbox" required><span>I accept the <a href="../conditions-generales.html#bons" target="_blank" hreflang="fr">general terms and conditions</a> (in French, version&nbsp;1.0), including the voucher’s validity: 1&nbsp;year.</span></label>
+              <p class="bon-aide bon-aide-accepte" id="bon-aide-accepte" hidden>First tick the box to accept the general terms and conditions.</p>
               <a class="bouton bouton-plein" id="bon-commander" href="sms:+33677797272">Order from Sandy by text message</a>
               <p class="bon-aide bon-aide-commande">The text message contains your voucher: Sandy tells you how to pay, then sends it to you. On a computer, call +33&nbsp;6&nbsp;77&nbsp;79&nbsp;72&nbsp;72. Nothing is stored on this site.</p>
             </div>
@@ -844,7 +846,7 @@
           </details>
           <details>
             <summary>What if I need to cancel?</summary>
-            <p>Please let us know at least 24&nbsp;hours in advance, by phone.</p>
+            <p>Please let us know at least 24&nbsp;hours in advance, by phone or text message. The rules for late arrivals and cancellations are in the <a href="../conditions-generales.html#annulation" hreflang="fr">general terms and conditions</a> (in French).</p>
           </details>
           <details>
             <summary>Can I have a massage while pregnant?</summary>
@@ -897,7 +899,7 @@
     <p>Sérénita Gruissan, massages and therapeutic treatments</p>
     <p>Sunrise Beach Hôtel, 1 avenue des Courlis, 11430 Gruissan</p>
     <p><a href="https://www.instagram.com/serenita_gruissan/" target="_blank" rel="noopener">Instagram @serenita_gruissan</a></p>
-    <p><a href="../mentions-legales.html" hreflang="fr">Legal notice (in French)</a></p>
+    <p class="liens-legaux"><a href="../mentions-legales.html" hreflang="fr">Legal notice</a> · <a href="../conditions-generales.html" hreflang="fr">Terms and conditions</a> · <a href="../mentions-legales.html#confidentialite" hreflang="fr">Privacy</a> (in French)</p>
   </footer>
 
   <nav class="barre-appel" aria-label="Call">
@@ -905,6 +907,6 @@
     <a href="tel:+33646586847">Call Sandra</a>
   </nav>
   <script src="../js/soins.js?v=4" defer></script>
-  <script src="../js/bon.js?v=8" defer></script>
+  <script src="../js/bon.js?v=9" defer></script>
 </body>
 </html>

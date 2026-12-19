@@ -186,7 +186,7 @@ FAQ = [
     ("How do I book?", 'By phone, 7 days a week: Sandy on <a href="tel:+33677797272">+33 6 77 79 72 72</a> or Sandra on <a href="tel:+33646586847">+33 6 46 58 68 47</a>.'),
     ("Where is the treatment room?", 'Inside the Sunrise Beach Hôtel, 1 avenue des Courlis, Gruissan, facing Plage des Chalets. <a href="%s" target="_blank" rel="noopener">Get directions</a>.' % CID),
     ("What happens during a session?", "Each massage is adapted to your needs, your pain and how you feel. You talk it through with Sandy or Sandra before you begin."),
-    ("What if I need to cancel?", "Please let us know at least 24&nbsp;hours in advance, by phone."),
+    ("What if I need to cancel?", "Please let us know at least 24&nbsp;hours in advance, by phone or text message. The rules for late arrivals and cancellations are in the <a href=\"../conditions-generales.html#annulation\" hreflang=\"fr\">general terms and conditions</a> (in French)."),
     ("Can I have a massage while pregnant?", "Yes, that is what the Sérénita pregnancy and postnatal treatment (60&nbsp;min, €80) is for. Talk to your midwife or doctor before your appointment."),
     ("Are the massages suitable for children?", "Yes. Sérénita massages young and old alike, from babies to adults, including people with disabilities. Sandra also offers a massage designed for children (40&nbsp;min, €50)."),
     ("Can I give a massage as a gift?", 'Yes, with a <a href="#offrir">gift voucher</a> valid for 1&nbsp;year, ordered from Sandy or Sandra by text message or phone, and paid by cash or cheque at the salon, or by Wero transfer. The voucher is sent to you by text message or e-mail.'),
@@ -333,6 +333,9 @@ PAIRES = [
     ('<legend>Choisissez votre accompagnante</legend>', '<legend>Choose who gives the massage</legend>'),
     ('Votre e-mail pour recevoir le bon <span class="facultatif">(facultatif)</span>', 'Your e-mail to receive the voucher <span class="facultatif">(optional)</span>'),
     ('placeholder="vous@exemple.fr"', 'placeholder="you@example.com"'),
+    ('<span>J’accepte les <a href="conditions-generales.html#bons" target="_blank">conditions générales</a> (version&nbsp;1.0), dont la validité du bon&nbsp;: 1&nbsp;an.</span>',
+     '<span>I accept the <a href="../conditions-generales.html#bons" target="_blank" hreflang="fr">general terms and conditions</a> (in French, version&nbsp;1.0), including the voucher’s validity: 1&nbsp;year.</span>'),
+    ("Cochez d’abord la case pour accepter les conditions générales.", "First tick the box to accept the general terms and conditions."),
     (">Commander à Sandy par SMS</a>", ">Order from Sandy by text message</a>"),
     ("Le SMS reprend votre bon&nbsp;: Sandy vous dit comment régler, puis vous l’envoie. Sur ordinateur, appelez le 06&nbsp;77&nbsp;79&nbsp;72&nbsp;72. Rien n’est enregistré sur ce site.",
      "The text message contains your voucher: Sandy tells you how to pay, then sends it to you. On a computer, call +33&nbsp;6&nbsp;77&nbsp;79&nbsp;72&nbsp;72. Nothing is stored on this site."),
@@ -410,7 +413,8 @@ PAIRES = [
     ('alt="Sandy masse le dos d’une cliente dans sa salle de massage"', 'alt="Sandy massaging a client’s back in her massage room"'),
     ("Scannez ce code avec l’appareil photo de votre téléphone pour garder le site à portée de main.", "Scan this code with your phone’s camera to keep the website at hand."),
     ("<p>Sérénita Gruissan, massages et soins thérapeutiques</p>", "<p>Sérénita Gruissan, massages and therapeutic treatments</p>"),
-    ('<p><a href="mentions-legales.html">Mentions légales</a></p>', '<p><a href="../mentions-legales.html" hreflang="fr">Legal notice (in French)</a></p>'),
+    ('<p class="liens-legaux"><a href="mentions-legales.html">Mentions légales</a> · <a href="conditions-generales.html">Conditions générales</a> · <a href="mentions-legales.html#confidentialite">Confidentialité</a></p>',
+     '<p class="liens-legaux"><a href="../mentions-legales.html" hreflang="fr">Legal notice</a> · <a href="../conditions-generales.html" hreflang="fr">Terms and conditions</a> · <a href="../mentions-legales.html#confidentialite" hreflang="fr">Privacy</a> (in French)</p>'),
     ('<nav class="barre-appel" aria-label="Appeler">', '<nav class="barre-appel" aria-label="Call">'),
 ]
 
